@@ -1,0 +1,11 @@
+{
+  "planned": 2,
+  "recorded": 2,
+  "successful": 2,
+  "correct": 2,
+  "errors": {},
+  "groups_recorded": 1,
+  "warm_success_n": 1,
+  "warm_http_median_ms": 2508.099,
+  "warm_http_p95_ms": 2508.099
+}

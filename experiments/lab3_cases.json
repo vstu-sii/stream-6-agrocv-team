@@ -1,0 +1,21 @@
+[
+  {
+    "id": "DEV-003-lab1",
+    "crop": "apple",
+    "image": "../test_apple.png",
+    "sha256": "2bac87cc93027700e407da8a68bf4ce086d8c8d6df5efe00e378808273d9453a",
+    "label": "apple_scab",
+    "group": "lab1-apple",
+    "origin": "Пользовательская метка из lab1. Повторно используемый dev-пример."
+  },
+  {
+    "id": "DEV-006-derived",
+    "crop": "apple",
+    "image": "../test_apple.png",
+    "sha256": "2bac87cc93027700e407da8a68bf4ce086d8c8d6df5efe00e378808273d9453a",
+    "transform": "blur64",
+    "label": "insufficient_image",
+    "group": "lab1-apple",
+    "origin": "Искусственное сильное размытие этого же листа. Ожидаемое поведение из DEV-006."
+  }
+]

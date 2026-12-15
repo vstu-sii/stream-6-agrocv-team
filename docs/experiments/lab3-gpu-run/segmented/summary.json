@@ -1,0 +1,13 @@
+{
+  "planned": 2,
+  "recorded": 2,
+  "successful": 1,
+  "correct": 1,
+  "errors": {
+    "SAM3:no_leaf": 1
+  },
+  "groups_recorded": 1,
+  "warm_success_n": 0,
+  "warm_http_median_ms": null,
+  "warm_http_p95_ms": null
+}

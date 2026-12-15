@@ -1,0 +1,4 @@
+source,profile,case_id,repeat,model_load_ms,preprocess_ms,generate_ms,preprocess_plus_generate_ms,input_tokens,visual_tokens,output_tokens,prediction
+experiments/lab1.md,qwen3-vl-4b-nf4,lab1-apple,1,95350,2935,18833,21768,926,558,231,apple_scab
+experiments/lab1.md,qwen3-vl-4b-nf4,lab1-apple,2,0,39,12863,12902,926,558,231,apple_scab
+experiments/lab1.md,qwen3-vl-4b-nf4,lab1-apple,3,0,41,12870,12910,926,558,231,apple_scab

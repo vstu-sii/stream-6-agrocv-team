@@ -1,0 +1,13 @@
+{
+  "planned": 2,
+  "recorded": 2,
+  "successful": 0,
+  "correct": 0,
+  "errors": {
+    "MODEL_UNAVAILABLE": 2
+  },
+  "groups_recorded": 1,
+  "warm_success_n": 0,
+  "warm_http_median_ms": null,
+  "warm_http_p95_ms": null
+}
