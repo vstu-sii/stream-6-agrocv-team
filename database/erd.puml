@@ -41,6 +41,14 @@ entity diagnoses {
   disease_id : INTEGER <<FK>>
   * result : TEXT
   * model_version : TEXT
+  session : TEXT <<FK>>
+  request_id : TEXT
+  public_id : TEXT <<UNIQUE>>
+  * state : TEXT
+  source : TEXT
+  duration_ms : INTEGER
+  error : TEXT
+  prompt_version : TEXT
   * created_at : TEXT
 }
 entity treatments {
@@ -59,6 +67,16 @@ entity journal_entries {
   note : TEXT
 }
 
+entity sessions {
+  * token : TEXT <<PK>>
+  * expires : INTEGER
+}
+entity feedback {
+  * diagnosis_id : INTEGER <<PK,FK>>
+  * helpful : INTEGER
+}
+sessions |o--o{ diagnoses
+diagnoses ||--o| feedback
 photos ||--o{ diagnoses
 plants ||--o{ diagnoses
 diseases |o--o{ diagnoses
