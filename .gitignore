@@ -24,3 +24,6 @@ Thumbs.db
 
 # Local agents
 .opencode/
+/data/
+*.db
+*.db-*

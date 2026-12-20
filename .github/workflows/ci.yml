@@ -31,6 +31,8 @@ jobs:
         run: pip install "ruff==${{ env.RUFF_VERSION }}"
       - name: Ruff check
         run: ruff check .
+      - name: SQLite initialization and constraints
+        run: python -m unittest discover -s tests -v
 
   format:
     name: Format (ruff format --check)

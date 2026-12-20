@@ -3,57 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgroCV — новый диагноз</title>
+  <title>AgroCV — Новое фото</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <h1>AgroCV</h1>
-    <span class="tag">диагностика болезней растений по фото</span>
+    <span class="tag">Прототип ЛР 2 · данные вымышлены</span>
     <nav>
-      <a href="index.html" class="active">Новый диагноз</a>
-      <a href="diagnosis.html">Диагноз</a>
-      <a href="journal.html">Журнал ухода</a>
+      <a href="index.html" class="active" aria-current="page">Новое фото</a>
+      <a href="diagnosis.html">Результат</a>
+      <a href="journal.html">Журнал</a>
     </nav>
   </header>
-
   <main>
-    <div class="card">
-      <h2>Сфотографируйте лист</h2>
-      <p class="sub">Снимок уходит в очередь на диагностику: распознавание растения, диагноз и сверка назначения со справочником препаратов.</p>
-
+    <section class="card">
+      <h2>Проверить лист яблони</h2>
+      <p class="sub">Снимите один лист целиком при дневном свете. В примере уже выбрана фотография.</p>
       <div class="row">
+        <div class="col drop"><img src="assets/leaf.svg" alt="Иллюстрация листа яблони с пятнами">
+          <div class="hint">Лист яблони · демонстрационный пример</div></div>
         <div class="col">
-          <div class="drop">
-            <img src="assets/leaf.svg" alt="Снимок листа томата с бурыми пятнами">
-            <div class="hint">tomato-leaf-septoria.jpg · 1.8 МБ</div>
-          </div>
-        </div>
-        <div class="col">
-          <h3>Что известно</h3>
+          <h3>Перед отправкой</h3>
           <dl class="kv">
-            <dt>Задача</dt><dd><span class="pill">в работе</span> взята в очередь</dd>
-            <dt>Растение</dt><dd>томат (предположительно)</dd>
-            <dt>Куда ушло</dt><dd>AI-воркер, модель <code>vision-diagnosis</code></dd>
-            <dt>Когда будет</dt><dd>обычно 10–30 секунд</dd>
+            <dt>Культура</dt><dd>Яблоня</dd>
+            <dt>Файл</dt><dd>apple-leaf.jpg · 1,8 МБ</dd>
+            <dt>Формат</dt><dd>JPEG или PNG до 10 МБ</dd>
           </dl>
-          <p style="margin-top:20px"><a class="btn" href="diagnosis.html">Показать результат</a></p>
+          <p>Оригинал удаляется после анализа. Результат можно связать с обработкой в журнале.</p>
+          <a class="btn" href="diagnosis.html">Посмотреть пример результата</a>
         </div>
       </div>
-    </div>
-
-    <div class="card">
-      <h2>Что понадобится для точного диагноза</h2>
-      <p class="sub">Прототип интерфейса: на этом шаге собираем вход, дальше — результат.</p>
-      <dl class="kv">
-        <dt>Снимок</dt><dd>лист целиком, при дневном свете, без теней</dd>
-        <dt>Растение</dt><dd>достаточно назвать вид или выбрать из списка</dd>
-        <dt>Симптомы</dt><dd>необязательно: пятна, налёт, увядание, следы насекомых</dd>
-        <dt>Контекст</dt><dd>теплица или открытый грунт, как часто поливаете</dd>
-      </dl>
-    </div>
+    </section>
+    <section class="card">
+      <h2>Если модель занята</h2>
+      <p>Сейчас обрабатывается другой снимок. Повторите попытку вручную через несколько секунд.</p>
+      <a class="btn ghost" href="diagnosis.html">Повторить диагностику</a>
+    </section>
   </main>
-
-  <footer>Прототип интерфейса, лаба 2 · роль Delivery. Данные вымышленные.</footer>
+  <footer>Прототип Delivery. Фотографии не отправляются, записи не сохраняются.</footer>
 </body>
 </html>

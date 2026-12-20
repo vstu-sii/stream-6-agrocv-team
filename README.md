@@ -8,148 +8,178 @@
 
 ## О проекте
 
-В качестве проекта выступает AI-система, которая по фото листа распознаёт вид растения (яблоневых или вишневых культур), ставит диагноз и предлагает конкретное лечение.
+AgroCV — веб-приложение для садоводов. Его задача — помочь по фотографии
+листа заметить признаки заболевания и вести историю обработок растений.
+
+В первом сценарии садовод фотографирует лист яблони и получает предварительную
+оценку состояния растения. Если по снимку нельзя сделать вывод, приложение
+предлагает переснять лист. В журнале можно самостоятельно выбрать препарат
+из справочника и записать обработку даже без предварительной диагностики.
+AgroCV не назначает лечение.
 
 ## Прод
 
-Публичный URL hello-world: https://agrocv.onrender.com/
-
-Сейчас в проде — заглушка (`GET /`, `GET /healthz`, `GET /docs`), размещённая на Render.com.
+[Публичный стенд AgroCV на Render](https://agrocv.onrender.com/) демонстрирует
+базовый API (`GET /`, `GET /healthz`, `GET /docs`). Для знакомства с текущим
+веб-прототипом и локальной базой данных [запустите проект через Docker Compose](#установка-и-запуск-dev).
 
 ## Структура репозитория
 
-```
+```text
 .
-├── .github/
-│   └── workflows/
-│       └── ci.yml          # lint, format, aact, build — GitHub Actions
+├── .github/workflows/
+│   └── ci.yml              # проверки и сборка в GitHub Actions
 ├── app/
 │   ├── __init__.py
-│   ├── config.py           # конфигурация из переменных окружения
-│   ├── main.py             # HTTP-сервис: / и /healthz
-│   ├── stub_gateway.py     # заглушка модельного шлюза для dev
-│   └── stub_service.py     # заглушка сервисов для dev
+│   ├── config.py           # настройки из переменных окружения
+│   ├── database.py         # подключение и инициализация SQLite
+│   └── main.py             # HTTP API на FastAPI
 ├── database/
-│   ├── schema.sql          # схема БД
-│   └── erd.puml            # ERD
+│   ├── schema.sql          # схема базы данных
+│   ├── seed.sql            # начальное наполнение справочников
+│   ├── erd.puml            # диаграмма связей таблиц
+│   └── erd.svg             # визуализация схемы
 ├── docs/
-│   ├── adr/                # ADR архитектуры
-│   ├── architecture/       # C4 (context, container) диаграммы в PlantUML + SVG
-│   ├── quality/            # критерии успеха, golden dataset, DoD
-│   └── ...                 # документация PRD, ресёрч, модели, эксперименты, деплой
+│   ├── adr/                # архитектурные решения
+│   ├── architecture/       # диаграммы C4 в PlantUML и SVG
+│   ├── quality/            # критерии качества и план проверок
+│   ├── deploy.md           # запуск и развёртывание
+│   └── prd.md              # требования к продукту
 ├── frontend/
-│   └── prototype/          # Web-прототип UI + скриншоты
-├── .env.example            # пример переменных окружения (без секретов)
+│   └── prototype/          # веб-прототип и скриншоты
+├── tests/
+│   └── test_database.py    # тесты SQLite
+├── .dockerignore
+├── .env.example            # пример настроек окружения
 ├── .gitignore
-├── aact.config.ts          # правила проверки архитектуры (aact)
-├── compose.dev.yml         # dev-скелет: web, api + заглушки
-├── compose.yml             # стандартный конфигурационный файл окружения
-├── Dockerfile              # образ приложения
-├── pyproject.toml          # настройки ruff (линт и формат в CI)
+├── aact.config.ts          # правила проверки архитектуры
+├── compose.dev.yml         # локальное окружение
+├── compose.yml             # подключает compose.dev.yml
+├── Dockerfile              # образ API
+├── pyproject.toml          # настройки Python и Ruff
 ├── README.md
-└── requirements.txt        # зависимости для сборки образа
+└── requirements.txt        # зависимости API
 ```
-
-Структура дополняется по мере развития проекта.
 
 ## Архитектура (текущее состояние)
 
-В dev-окружении поднимаются 7 контейнеров (api, web + 5 заглушек):
+В локальном окружении запускаются два контейнера.
 
-```
-клиент → web → api → [queue] → ai_worker → адаптеры → внешние системы
-                         ↑                   │
-                         └── репозиторий ←───┘
-```
+| Сервис | Назначение |
+|---|---|
+| `web` | Nginx раздаёт статический прототип с экранами загрузки фото, результата и журнала |
+| `api` | FastAPI открывает SQLite, выдаёт справочник препаратов и имитирует ответы модели |
 
-Пока настоящих модельного шлюза и сервисов нет, приложение отвечает карточкой сервиса
-на `GET /` и проверкой состояния на `GET /healthz`. Логику диагностики
-подключает роль AI Engineer; контракт внешнего шлюза — в
-`app/stub_gateway.py` (`POST /v1/diagnose`).
+При первом запуске API создаёт базу `/data/agrocv.db` и заполняет справочники
+учебными данными. Файл хранится в томе `db-data` и сохраняется при пересоздании
+контейнера. На [диаграмме C4 Container](docs/architecture/rendered/c4-container.svg)
+SQLite показана как отдельное хранилище. API работает с файлом напрямую.
+
+В целевой версии веб-клиент передаёт фото в API для локального анализа.
+Пока экраны показывают демонстрационные данные, фотографии не отправляются,
+форма журнала не сохраняет записи. Для запуска прототипа не нужны GPU и веса модели.
 
 ## Требования
 
-- Docker 24+ и Docker Compose v2.24+ (в `env_file` используется длинный
-  синтаксис с `required: false`)
-- Python 3.13+ и `pip` — только если запускаете сервис без Docker
-- `ruff==0.17.1` — для линтинга и форматирования
+- Для запуска всего проекта — Docker и Docker Compose v2.24+.
+- Для разработки API без Docker — Python 3.13 и pip.
+- Для локальных проверок — Ruff 0.17.1 и Node.js 22+ с npm для AACT.
 
 ## Установка и запуск (dev)
 
+Из корня рабочей копии выполните
+
 ```bash
-git clone https://github.com/vstu-sii/stream-6-agrocv-team.git
-cd stream-6-agrocv-team
-cp .env.example .env          # значения по умолчанию подходят для dev
-docker compose -f compose.dev.yml up -d --build
+docker compose -f compose.dev.yml up -d --build --wait
+docker compose -f compose.dev.yml ps
 ```
 
-Подъём одной командой занимает меньше 10 минут: собирается образ, из него
-запускаются 7 контейнеров.
+Оба сервиса должны перейти в состояние `healthy`. Для запуска с настройками
+по умолчанию достаточно `docker compose up -d --build --wait`.
+Чтобы изменить порты, скопируйте [.env.example](.env.example) в `.env`
+и задайте `WEB_PORT` и `API_PORT`.
 
-Что доступно после подъёма:
+| Адрес по умолчанию | Описание |
+|---|---|
+| <http://127.0.0.1:8090/> | Веб-прототип |
+| <http://127.0.0.1:8000/> | Версия API и конфигурация стенда |
+| <http://127.0.0.1:8000/healthz> | Готовность API и доступность SQLite |
+| <http://127.0.0.1:8000/docs> | Интерактивная документация Swagger UI |
+| <http://127.0.0.1:8000/v1/drugs> | Справочник препаратов из SQLite |
 
-| Адрес | Описание |
-|-------|----------|
-| <http://127.0.0.1:8000/> | карточка сервиса |
-| <http://127.0.0.1:8000/healthz> | проверка живости |
-| <http://127.0.0.1:8000/docs> | Swagger UI |
-| <http://127.0.0.1:8080/healthz> | заглушка внешнего сервиса |
-| <http://127.0.0.1:8090/> | Web-прототип |
-
-Проверка и остановка:
+Для проверки API, просмотра логов и остановки сервисов используйте
 
 ```bash
 curl -fsS http://127.0.0.1:8000/healthz
-docker compose -f compose.dev.yml ps
-docker compose -f compose.dev.yml logs -f
+docker compose -f compose.dev.yml logs --tail 30 api
 docker compose -f compose.dev.yml down
 ```
 
+В Windows PowerShell используйте `curl.exe`. Команда `down` сохраняет данные.
+Флаг `-v` удаляет том вместе с базой.
+
 ## Локальная разработка без Docker
+
+Создайте виртуальное окружение и активируйте его в своей оболочке.
 
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+# Linux / macOS
+source .venv/bin/activate
 ```
 
-Линтинг и форматирование (те же команды, что и в CI):
+Установите зависимости и запустите API.
 
 ```bash
-pip install "ruff==0.17.1"
-ruff check .
-ruff format .
-ruff format --check .
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
 ```
+
+При таком запуске SQLite использует локальный файл `data/agrocv.db`.
+Другой путь можно указать в переменной окружения `DATABASE_PATH`.
 
 ## CI/CD
 
-`.github/workflows/ci.yml` — на каждом PR в `main`:
+[GitHub Actions](.github/workflows/ci.yml) запускает проверки при открытии
+и обновлении PR в `main`, а также при пушах в `main` и ветки `lab2-*`.
+Бейдж в начале страницы показывает состояние `main`.
 
-| Джоб | Что делает |
-|------|------------|
-| `Lint (ruff check)` | `ruff check .` |
-| `Format (ruff format --check)` | `ruff format --check .` |
-| `Architecture (aact check)` | `npx --yes aact@beta check` |
-| `Build (docker image + compose)` | `docker build`, проверка `compose.dev.yml`, smoke-тест контейнера через `/healthz` |
+| Проверка | Что выполняется |
+|---|---|
+| Lint | Ruff и тесты инициализации, связей и целостности SQLite |
+| Format | Проверка форматирования Python-кода |
+| Architecture | Проверка диаграммы C4 Container с помощью AACT |
+| Build | Сборка Docker-образа, проверка Compose и запуск API с запросом к `/healthz` |
 
-Ветка `main` защищена: без зелёного CI merge не проходит. Статус прогона —
-бейдж вверху страницы.
+Основные проверки можно повторить локально в активированном окружении.
+
+```bash
+python -m pip install "ruff==0.17.1"
+ruff check .
+ruff format --check .
+python -m unittest discover -s tests -v
+npx --yes aact@beta check
+docker compose -f compose.dev.yml config -q
+docker build -t agrocv-api:local .
+```
 
 ## Команда
 
 | Роль | Основные задачи |
-|------|-----------------|
-| Product / Vision Owner | Сегмент, гипотезы, use cases, скоуп |
-| AI Engineer | Промпты, RAG, качество ответов модели |
-| Delivery Engineer | Приложение, compose, CI/CD, прод |
-| AI Quality & Safety Engineer | Evals, регрессия, безопасность LLM |
-
-Детальный состав команды доступен внутри курса.
+|---|---|
+| Product / Vision Owner | Исследование аудитории, гипотезы и пользовательские сценарии |
+| AI Engineer | Выбор модели, эксперименты и качество распознавания |
+| Delivery Engineer | Приложение, хранение данных, CI/CD и развёртывание |
+| AI Quality & Safety Engineer | Оценка качества, регрессионные проверки и безопасность модели |
 
 ## Документация
 
-- [C4-архитектура: Context и Container (PlantUML и SVG)](docs/architecture/README.md)
-- [Deployment Guide](docs/deploy.md)
+- [Требования к продукту](docs/prd.md) и [глоссарий](docs/glossary.md)
+- [C4-архитектура — Context и Container в PlantUML и SVG](docs/architecture/README.md)
+- [Архитектурные решения (ADR)](docs/adr/)
+- [Схема базы данных](database/schema.sql) и [диаграмма связей (ERD)](database/erd.svg)
+- [Скриншоты веб-прототипа](frontend/prototype/screenshots/)
+- [Критерии качества](docs/quality/)
+- [Руководство по запуску и развёртыванию](docs/deploy.md)
