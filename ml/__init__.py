@@ -1,0 +1,1 @@
+"""Local AgroCV inference pipeline."""

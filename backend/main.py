@@ -192,7 +192,7 @@ async def submit(request: Request, request_id: UUID, scenario: str = "success"):
                 token,
                 str(request_id),
                 uid,
-                "mock" if config.MODE == "mock" else "ai-4076513",
+                "mock" if config.MODE == "mock" else "observations_first-lab1",
             ),
         )
     stages[uid] = "pending"

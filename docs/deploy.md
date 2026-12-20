@@ -6,9 +6,9 @@
 
 ## Подготовка host
 
-1. В отдельном каталоге получить [AI-проект](https://github.com/vstu-sii/stream-6-agrocv-team/tree/4076513) на ревизии `4076513f9c95cae0429ea1e1535e0569b7db4a74`. Оставить файлы весов на компьютере AI-инженера. Сверить установленные окружения с [оригинальной инструкцией](https://github.com/vstu-sii/stream-6-agrocv-team/blob/4076513/docs/experiments/lab3-run.md). Ожидается Qwen3-VL-4B-Instruct NF4, PyTorch 2.5.1+cu121 в Conda и совместимая SAM3 в WSL.
+1. Модули AI включены в эту ветку из [ревизии 4076513](https://github.com/vstu-sii/stream-6-agrocv-team/tree/4076513). Дополнительная копия не требуется. Оставить файлы весов на компьютере AI-инженера. Сверить установленные окружения с [оригинальной инструкцией](https://github.com/vstu-sii/stream-6-agrocv-team/blob/4076513/docs/experiments/lab3-run.md). Ожидается Qwen3-VL-4B-Instruct NF4, PyTorch 2.5.1+cu121 в Conda и совместимая SAM3 в WSL.
 2. Создать в Delivery локальную `.venv` Python 3.13, установить в неё `requirements.txt`. Это отдельная среда сервиса Windows. Не устанавливать эти зависимости поверх Conda AI-инженера.
-3. В корне Delivery скопировать `.env.example` в `.env`, если своего файла ещё нет. Указать `AI_PROJECT_PATH` как абсолютный Windows-путь, `SAM_PYTHON` и `SAM_CHECKPOINT` в формате Linux относительно AI-проекта или абсолютные. Оба проекта и TEMP должны находиться на локальных дисках, доступных в WSL через /mnt. Файл sam3-env.sh в корне доверенной AI-копии подключается при наличии.
+3. В корне Delivery скопировать `.env.example` в `.env`, если своего файла ещё нет. Оставить `AI_PROJECT_PATH=.` для встроенного кода. Для отдельной копии указать её абсолютный Windows-путь. Задать `SAM_PYTHON` и `SAM_CHECKPOINT` в формате Linux относительно AI-проекта или абсолютные. Проект и TEMP должны находиться на локальных дисках, доступных в WSL через /mnt. Файл sam3-env.sh в корне доверенной AI-копии подключается при наличии.
 4. Из Anaconda PowerShell с активным Qwen перейти в Delivery. Не активировать здесь .venv. Проверить, что `(Get-Command python).Source` указывает на Conda. Если snapshot лежит вне `weights/qwen/<revision>`, задать переменную окружения AGROCV_4B_SNAPSHOT в этом терминале.
 
 ```powershell
@@ -17,7 +17,7 @@ wsl.exe --list --verbose
 .\scripts\start-host.ps1 -Distro Ubuntu
 ```
 
-Скрипт проверяет SHA, доступность Docker, CUDA, snapshot и путей SAM3. Сервис привязан к 127.0.0.1:8766. На каждый запуск создаётся временный токен. Контейнер API обращается к нему через host.docker.internal. Не публикуйте содержимое окружения, вывод compose config с подставленными переменными или Docker inspect. Для проверки только сетевого пути из работающего mock запустить `.venv/Scripts/python scripts/check_bridge.py`. Тест использует свободный порт, временный обработчик и синтетические данные.
+Скрипт показывает ревизию и проверяет наличие модулей, доступность Docker, CUDA, snapshot и путей SAM3. Сервис привязан к 127.0.0.1:8766. На каждый запуск создаётся временный токен. Контейнер API обращается к нему через host.docker.internal. Не публикуйте содержимое окружения, вывод compose config с подставленными переменными или Docker inspect. Для проверки только сетевого пути из работающего mock запустить `.venv/Scripts/python scripts/check_bridge.py`. Тест использует свободный порт, временный обработчик и синтетические данные.
 
 ## Проверка с весами
 
@@ -103,3 +103,16 @@ docker compose -f compose.dev.yml up -d --build
 curl -fsS http://127.0.0.1:8000/healthz
 docker compose -f compose.dev.yml down
 ```
+
+## Проверка с контрольным снимком в режиме host
+
+После запуска start-host.ps1 из другого терминала в корне проекта выполните
+
+```powershell
+$id = .venv/Scripts/python scripts/smoke.py --host-photo test_apple.png
+if ($LASTEXITCODE) { throw 'Проверка host не завершена' }
+docker compose exec -T api python scripts/check_storage.py $id
+Select-String -Path data/host.log -SimpleMatch $id
+```
+
+Команда загружает контрольный PNG через Nginx и создаёт тестовый положительный отзыв. Для отчёта сохраните идентификатор, режим, итог, длительность и технические строки вызовов Qwen. Для чёткого снимка ожидаются original и crop. Сверьте результат с [экспериментом AI](experiments/lab3.md). Проверка подтверждает путь запроса, точность модели оценивается отдельно. Данные этого прогона ещё не получены.

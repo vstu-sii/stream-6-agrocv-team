@@ -26,6 +26,7 @@ AgroCV — веб-приложение для садоводов. Его зад�
 | `frontend/` | HTML, CSS, JavaScript и Nginx. Вложенный `prototype/` — материалы ЛР 2 |
 | `backend/` | FastAPI, модели данных, проверка изображений и адаптеры распознавания |
 | `database/`, `migrations/` | Схема SQLite версии 1, ERD и последовательное обновление |
+| `api/`, `ml/`, `experiments/` | Локальный API модели, инференс, трассировка и эксперименты AI-инженера |
 | `host/` | Управление Qwen в Conda и SAM3 в WSL |
 | `scripts/`, `tests/` | Запуск host и проверки |
 | `docs/` | Требования, архитектура, эксперименты и инструкции |
@@ -35,7 +36,7 @@ AgroCV — веб-приложение для садоводов. Его зад�
 Nginx обслуживает интерфейс и передаёт запросы в FastAPI. API владеет файлом SQLite в томе `db-data`. При первом старте он применяет схему и миграции. Существующий файл версии 1 обновляется до версии 2. У ЛР 3 отдельный проект Compose и собственный том. База ЛР 2 не переносится автоматически.
 
 - **mock** — режим по умолчанию. Браузер отправляет снимок без выбора сценария. API проверяет файл и возвращает демонстрационный результат без анализа моделью. Другие сценарии доступны для тестов через параметр `scenario` API. Веса и GPU не нужны.
-- **host** — [локальный сервис Windows](docs/deploy.md) вызывает модели из отдельной копии AI-проекта. Скрытого переключения на mock при ошибках нет.
+- **host** — [локальный сервис Windows](docs/deploy.md) запускает [Qwen и SAM3](host/pipeline.py) из этого репозитория. [Путь запроса от UI до SQLite](docs/agent-workflow.md#цепочка-диагностики). Скрытого переключения на mock при ошибках нет.
 
 ## Требования
 
@@ -77,12 +78,25 @@ npx --yes aact@beta check
 docker compose -f compose.dev.yml config -q
 docker compose up -d --build --wait
 python scripts/smoke.py
+# Сохраните выведенный UUID для проверки после перезапуска
 docker compose restart
 docker compose up -d --wait
-docker compose exec -T api python scripts/check_storage.py
+docker compose exec -T api python scripts/check_storage.py ВАШ_UUID
 ```
 
 Для отдельного API без Docker используйте `python -m uvicorn backend.main:app --port 8000` в одном процессе. Образ web нужен для проксирования запросов браузера. GitHub Actions выполняет проверки без весов. [Отчёт агентной разработки и ручной чек-лист](docs/agent-workflow.md).
+
+### Контракт AI без GPU
+
+Для тестов локального API модели используется отдельное окружение. OpenTelemetry SDK из `ml/requirements.txt` и FastAPI требуют разные версии OpenTelemetry API. Эти тесты используют настоящий локальный HTTP-сервер и трассировку с имитацией генерации.
+
+```powershell
+python -m venv .venv-ai
+.venv-ai/Scripts/python -m pip install -r requirements-test.txt
+.venv-ai/Scripts/python -m unittest discover -s tests/ai -v
+```
+
+В Linux вместо `.venv-ai/Scripts/python` используйте `.venv-ai/bin/python`.
 
 ## Команда
 
@@ -102,3 +116,11 @@ docker compose exec -T api python scripts/check_storage.py
 - [Скриншоты ЛР 2](frontend/prototype/screenshots/)
 - [Критерии качества](docs/quality/)
 - [Руководство по запуску и развёртыванию](docs/deploy.md)
+
+## Этап 3. Локальный анализ листьев
+
+Команда `python -m experiments.lab3_pipeline` из окружения Qwen прогоняет dev-примеры через API и сохраняет измерения и HTML-дашборд. Постоянный API запускается командой `python -m api.server`.
+
+- [Запуск с существующими окружениями Qwen и SAM3 в Windows или с одним окружением в WSL](docs/experiments/lab3-run.md)
+- [Цифры baseline, условия измерения и выводы для продукта](docs/experiments/lab3.md)
+- [Контракт локального API](api/openapi.yaml)

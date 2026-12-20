@@ -8,7 +8,7 @@ if (Test-Path .env) {
         }
     }
 }
-if (!$env:AI_PROJECT_PATH) { throw 'Set AI_PROJECT_PATH in .env' }
+if (!$env:AI_PROJECT_PATH) { $env:AI_PROJECT_PATH = $PWD.Path }
 $root = (Resolve-Path $env:AI_PROJECT_PATH).Path
 $env:AI_PROJECT_PATH = $root
 $env:WSL_DISTRO = $Distro
@@ -22,8 +22,10 @@ docker info --format '{{.ServerVersion}}'
 if ($LASTEXITCODE) { throw 'Start Docker Desktop' }
 Push-Location $root
 try {
-    $sha = git rev-parse HEAD
-    if ($sha -ne '4076513f9c95cae0429ea1e1535e0569b7db4a74') { throw 'Check AI revision (4076513)' }
+    foreach ($module in @('api/server.py','experiments/lab3_pipeline.py','experiments/sam3_crops.py','ml/models/baseline.py')) {
+        if (!(Test-Path -LiteralPath $module -PathType Leaf)) { throw "Missing AI module: $module" }
+    }
+    if (Test-Path .git) { git rev-parse --short HEAD }
     & $env:QWEN_PYTHON -c 'import torch; from ml.contract import PRIMARY,profiles; p=profiles()[PRIMARY]; print(torch.__version__,p.public()); assert str(torch.__version__)==''2.5.1+cu121'' and torch.cuda.is_available() and p.available()'
     if ($LASTEXITCODE) { throw 'Check Conda, CUDA and snapshot' }
     $linux = (wsl.exe -d $Distro -- wslpath -a ($root.Replace('\','/')))

@@ -28,11 +28,22 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - name: Install ruff
-        run: pip install "ruff==${{ env.RUFF_VERSION }}" -r requirements.txt
+        run: pip install -r requirements.txt "ruff==${{ env.RUFF_VERSION }}" && pip check
       - name: Ruff check
         run: ruff check .
-      - name: SQLite initialization and constraints
+      - name: Delivery tests
         run: python -m unittest discover -s tests -v
+
+  ai-contract:
+    name: AI API and trace integration (CPU)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "${{ env.PYTHON_VERSION }}"
+      - run: pip install -r requirements-test.txt && pip check
+      - run: python -m unittest discover -s tests/ai -v
 
   format:
     name: Format (ruff format --check)
@@ -43,7 +54,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - name: Install ruff
-        run: pip install "ruff==${{ env.RUFF_VERSION }}" -r requirements.txt
+        run: pip install "ruff==${{ env.RUFF_VERSION }}"
       - name: Ruff format check
         run: ruff format --check .
 
@@ -73,10 +84,10 @@ jobs:
           docker compose up --build -d --wait --wait-timeout 120
       - name: Check web, API and persistent SQLite
         run: |
-          python scripts/smoke.py
+          diagnosis=$(python scripts/smoke.py)
           docker compose restart
           docker compose up -d --wait --wait-timeout 90
-          docker compose exec -T api python scripts/check_storage.py
+          docker compose exec -T api python scripts/check_storage.py "$diagnosis"
       - name: Diagnostics
         if: failure()
         run: docker compose logs

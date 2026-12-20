@@ -1,0 +1,4 @@
+# Lightweight server/telemetry dependencies. Torch and CUDA come from the model environment.
+aiohttp>=3.10.5,<4
+Pillow>=10
+opentelemetry-sdk==1.32.1

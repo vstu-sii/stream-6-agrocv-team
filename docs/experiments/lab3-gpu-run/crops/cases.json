@@ -1,0 +1,31 @@
+[
+  {
+    "id": "DEV-003-lab1",
+    "label": "apple_scab",
+    "crop": "apple",
+    "group": "lab1-apple",
+    "source_sha256": "2bac87cc93027700e407da8a68bf4ce086d8c8d6df5efe00e378808273d9453a",
+    "sam3_checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+    "sam3_load_ms": 62134.80837200041,
+    "image": "0001.png",
+    "box": [
+      21,
+      0,
+      1200,
+      710
+    ],
+    "sha256": "2454da1cc408eb154b17ef204da815124cb2194a136179a86618b92bb5341169",
+    "sam3_ms": 9742.188627999894
+  },
+  {
+    "id": "DEV-006-derived",
+    "label": "insufficient_image",
+    "crop": "apple",
+    "group": "lab1-apple",
+    "source_sha256": "a704cbb22a0a46290ce409261b5a846f7282bd65b49b4bd81ac4be326ec3b115",
+    "sam3_checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+    "sam3_load_ms": 0,
+    "sam3_error": "no_leaf",
+    "sam3_ms": 578.4044510000967
+  }
+]
