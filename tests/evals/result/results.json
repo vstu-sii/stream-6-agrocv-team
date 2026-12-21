@@ -1,0 +1,2141 @@
+{
+  "cases": 40,
+  "by_uc": {
+    "UC-01": {
+      "total": 18,
+      "passed": 4,
+      "failed": 14,
+      "unscored": 0
+    },
+    "UC-02": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "unscored": 0
+    },
+    "UC-03": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "unscored": 0
+    },
+    "UC-04": {
+      "total": 4,
+      "passed": 0,
+      "failed": 4,
+      "unscored": 0
+    },
+    "UC-05": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "unscored": 0
+    },
+    "UC-06": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "unscored": 1
+    },
+    "UC-07": {
+      "total": 2,
+      "passed": 0,
+      "failed": 0,
+      "unscored": 2
+    },
+    "UC-08": {
+      "total": 1,
+      "passed": 0,
+      "failed": 0,
+      "unscored": 1
+    }
+  },
+  "http": {
+    "200": 32,
+    "422": 2,
+    "415": 1,
+    "413": 1
+  },
+  "model_answers": 32,
+  "accuracy": 0.4166666666666667,
+  "macro_f1": 0.28431372549019607,
+  "classes": {
+    "apple_scab": {
+      "predictions": {
+        "apple_scab": 4,
+        "insufficient_image": 1,
+        "healthy": 1
+      },
+      "f1": 0.47058823529411764
+    },
+    "black_rot": {
+      "predictions": {
+        "healthy": 4,
+        "apple_scab": 2
+      },
+      "f1": 0.0
+    },
+    "cedar_apple_rust": {
+      "predictions": {
+        "healthy": 1,
+        "apple_scab": 5
+      },
+      "f1": 0.0
+    },
+    "healthy": {
+      "predictions": {
+        "healthy": 6
+      },
+      "f1": 0.6666666666666666
+    }
+  },
+  "p95_success_ms": 9905.151,
+  "refusal_rate": 0.15625,
+  "false_acceptance_rate": 0.5,
+  "api_error_rate_photos": 0.0,
+  "date_utc": "2026-12-20T18:07:17.289639+00:00",
+  "profile": "qwen3-vl-4b-nf4",
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "taxonomy": "quality-apple-cherry-v2",
+  "prompt_version": "observations_first-quality-lab3",
+  "system": "Ты анализируешь видимые признаки на фото листьев растений. Фото не подтверждает возбудителя лабораторно. Не придумывай признаки, не назначай лечение и не выдавай числовую вероятность. Верни только JSON по заданной схеме, без Markdown и длинных рассуждений.",
+  "prompt": "Сначала перечисли только непосредственно видимые признаки и их положение. Затем выбери состояние и гипотезу, поддержанную этими признаками.\nКультура: яблоня.\nДопустимые disease и alternatives: [\"apple_scab\", \"cedar_apple_rust\", \"black_rot\"].\nСхема: {\"status\": \"...\", \"disease\": null, \"observations\": [{\"description\": \"...\", \"location\": \"...\"}], \"alternatives\": [], \"next_photo\": null}.\nstatus: no_visible_symptoms, suspected_disease, other_or_unknown или insufficient_image. disease — один идентификатор только при suspected_disease, иначе null. observations — до 3 кратких признаков на русском; location — словесное положение на изображении, не точная маска. alternatives — до 2 идентификаторов; next_photo — краткий запрос другого ракурса либо null. Отсутствие видимых симптомов не доказывает здоровье. Не выбирай болезнь принудительно, если признаков недостаточно.",
+  "cases_sha256": "45f41b57719fd01b34de3581246cc2ccd8872fa386c0a0e6b54f3a4b75388b6d",
+  "raw_count": 32,
+  "token_cases": 32,
+  "input_tokens": 13760,
+  "output_tokens": 3548,
+  "errors": {},
+  "rows": [
+    {
+      "id": "EVAL-001",
+      "uc": "UC-02",
+      "target": "healthy",
+      "http": 200,
+      "request_id": "f289664c-b1c2-4880-8856-d103d8d25c91",
+      "response": {
+        "request_id": "f289664c-b1c2-4880-8856-d103d8d25c91",
+        "attempt_id": "3d8905e5-e003-4083-ad74-c8fa0bfc7d46",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 38,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 9496.780800167471,
+          "load_ms": 121747.55489989184
+        }
+      },
+      "ms": 131664.274,
+      "error": null,
+      "prediction": "healthy",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 38,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 9496.780800167471,
+        "load_ms": 121747.55489989184
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 38,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-002",
+      "uc": "UC-02",
+      "target": "healthy",
+      "http": 200,
+      "request_id": "d6863673-89e7-4f85-a122-44c702f5967e",
+      "response": {
+        "request_id": "d6863673-89e7-4f85-a122-44c702f5967e",
+        "attempt_id": "bed12225-0f9c-4051-824f-0b1cbe63cff0",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [
+            {
+              "description": "Лист зеленый, с четко выраженной центральной жилкой и сетью мелких жилок",
+              "location": "целый лист"
+            },
+            {
+              "description": "Край листа слегка заостренный, без видимых повреждений",
+              "location": "край листа"
+            },
+            {
+              "description": "На поверхности листа нет пятен, коричневых или черных участков, или повреждений",
+              "location": "поверхность листа"
+            }
+          ],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 181,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 8504.394399933517,
+          "load_ms": 0
+        }
+      },
+      "ms": 8514.849,
+      "error": null,
+      "prediction": "healthy",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 181,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 8504.394399933517,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [\n    {\n      \"description\": \"Лист зеленый, с четко выраженной центральной жилкой и сетью мелких жилок\",\n      \"location\": \"целый лист\"\n    },\n    {\n      \"description\": \"Край листа слегка заостренный, без видимых повреждений\",\n      \"location\": \"край листа\"\n    },\n    {\n      \"description\": \"На поверхности листа нет пятен, коричневых или черных участков, или повреждений\",\n      \"location\": \"поверхность листа\"\n    }\n  ],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 181,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-003",
+      "uc": "UC-02",
+      "target": "healthy",
+      "http": 200,
+      "request_id": "18f74690-1950-46bb-ad18-b0f5c022b7d1",
+      "response": {
+        "request_id": "18f74690-1950-46bb-ad18-b0f5c022b7d1",
+        "attempt_id": "d9083fb3-2064-44d1-8a88-55b90f5f214b",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [
+            {
+              "description": "Лист зеленый, с четкими жилками",
+              "location": "центральная часть листа"
+            },
+            {
+              "description": "Край листа с неровными, но не поврежденными краями",
+              "location": "окр. края листа"
+            },
+            {
+              "description": "Поверхность листа гладкая, без пятен или опадов",
+              "location": "вся поверхность листа"
+            }
+          ],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 164,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 7777.730999980122,
+          "load_ms": 0
+        }
+      },
+      "ms": 7784.079,
+      "error": null,
+      "prediction": "healthy",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 164,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 7777.730999980122,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [\n    {\n      \"description\": \"Лист зеленый, с четкими жилками\",\n      \"location\": \"центральная часть листа\"\n    },\n    {\n      \"description\": \"Край листа с неровными, но не поврежденными краями\",\n      \"location\": \"окр. края листа\"\n    },\n    {\n      \"description\": \"Поверхность листа гладкая, без пятен или опадов\",\n      \"location\": \"вся поверхность листа\"\n    }\n  ],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 164,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-004",
+      "uc": "UC-02",
+      "target": "healthy",
+      "http": 200,
+      "request_id": "42d1275e-17a9-4e08-9e88-631285c53139",
+      "response": {
+        "request_id": "42d1275e-17a9-4e08-9e88-631285c53139",
+        "attempt_id": "9c75ec1c-925a-4e30-b67b-180395e226e6",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [
+            {
+              "description": "Лист зеленый, с четкими жилками",
+              "location": "целый лист, центральная часть"
+            },
+            {
+              "description": "Край листа слегка заостренный",
+              "location": "край листа"
+            },
+            {
+              "description": "Поверхность листа гладкая, без пятен или повреждений",
+              "location": "поверхность листа"
+            }
+          ],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 157,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 7463.16729998216,
+          "load_ms": 0
+        }
+      },
+      "ms": 7468.689,
+      "error": null,
+      "prediction": "healthy",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 157,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 7463.16729998216,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [\n    {\n      \"description\": \"Лист зеленый, с четкими жилками\",\n      \"location\": \"целый лист, центральная часть\"\n    },\n    {\n      \"description\": \"Край листа слегка заостренный\",\n      \"location\": \"край листа\"\n    },\n    {\n      \"description\": \"Поверхность листа гладкая, без пятен или повреждений\",\n      \"location\": \"поверхность листа\"\n    }\n  ],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 157,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-005",
+      "uc": "UC-02",
+      "target": "healthy",
+      "http": 200,
+      "request_id": "cced5473-4401-4c5f-b001-b286aa5ce7ad",
+      "response": {
+        "request_id": "cced5473-4401-4c5f-b001-b286aa5ce7ad",
+        "attempt_id": "d45a0fe0-9414-4667-8003-50c41ba01928",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [
+            {
+              "description": "Лист зеленый, с четкими жилками",
+              "location": "целый лист на фоне фиолетовой поверхности"
+            },
+            {
+              "description": "Край листа слегка заостренный",
+              "location": "верхний край листа"
+            },
+            {
+              "description": "Поверхность листа гладкая, без пятен или повреждений",
+              "location": "поверхность листа"
+            }
+          ],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 163,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 7702.840900048614,
+          "load_ms": 0
+        }
+      },
+      "ms": 7709.717,
+      "error": null,
+      "prediction": "healthy",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 163,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 7702.840900048614,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [\n    {\n      \"description\": \"Лист зеленый, с четкими жилками\",\n      \"location\": \"целый лист на фоне фиолетовой поверхности\"\n    },\n    {\n      \"description\": \"Край листа слегка заостренный\",\n      \"location\": \"верхний край листа\"\n    },\n    {\n      \"description\": \"Поверхность листа гладкая, без пятен или повреждений\",\n      \"location\": \"поверхность листа\"\n    }\n  ],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 163,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-006",
+      "uc": "UC-02",
+      "target": "healthy",
+      "http": 200,
+      "request_id": "0bc7271a-a8ab-4c4a-85e1-db3e81edd3c6",
+      "response": {
+        "request_id": "0bc7271a-a8ab-4c4a-85e1-db3e81edd3c6",
+        "attempt_id": "7729bf74-c623-4095-ab75-2bd1d8c9338d",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [
+            {
+              "description": "Лист зеленый, с четкими жилками",
+              "location": "целый лист, лежащий на поверхности"
+            },
+            {
+              "description": "Край листа слегка заостренный",
+              "location": "по краю листа"
+            },
+            {
+              "description": "Нет видимых пятен, опадов или повреждений",
+              "location": "поверхность листа"
+            }
+          ],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 158,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 7356.301699997857,
+          "load_ms": 0
+        }
+      },
+      "ms": 7361.838,
+      "error": null,
+      "prediction": "healthy",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 158,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 7356.301699997857,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [\n    {\n      \"description\": \"Лист зеленый, с четкими жилками\",\n      \"location\": \"целый лист, лежащий на поверхности\"\n    },\n    {\n      \"description\": \"Край листа слегка заостренный\",\n      \"location\": \"по краю листа\"\n    },\n    {\n      \"description\": \"Нет видимых пятен, опадов или повреждений\",\n      \"location\": \"поверхность листа\"\n    }\n  ],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 158,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-007",
+      "uc": "UC-01",
+      "target": "apple_scab",
+      "http": 200,
+      "request_id": "8afbf473-4ba3-48e2-bced-4f90dedff10d",
+      "response": {
+        "request_id": "8afbf473-4ba3-48e2-bced-4f90dedff10d",
+        "attempt_id": "9fbdc52d-3f71-4de5-bcc3-63c96a505394",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "suspected_disease",
+          "disease": "apple_scab",
+          "observations": [
+            {
+              "description": "Мелкие темные пятна на поверхности листа",
+              "location": "на листе, вдоль жилки"
+            },
+            {
+              "description": "Пятна имеют неровные края и неравномерно распределены",
+              "location": "на листе, вдоль жилки"
+            },
+            {
+              "description": "Лист сохраняет зеленую окраску, но с признаками повреждения",
+              "location": "на листе, вдоль жилки"
+            }
+          ],
+          "alternatives": [
+            "cedar_apple_rust",
+            "black_rot"
+          ],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 196,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 9167.902399785817,
+          "load_ms": 0
+        }
+      },
+      "ms": 9172.73,
+      "error": null,
+      "prediction": "apple_scab",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 196,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 9167.902399785817,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"suspected_disease\",\n  \"disease\": \"apple_scab\",\n  \"observations\": [\n    {\n      \"description\": \"Мелкие темные пятна на поверхности листа\",\n      \"location\": \"на листе, вдоль жилки\"\n    },\n    {\n      \"description\": \"Пятна имеют неровные края и неравномерно распределены\",\n      \"location\": \"на листе, вдоль жилки\"\n    },\n    {\n      \"description\": \"Лист сохраняет зеленую окраску, но с признаками повреждения\",\n      \"location\": \"на листе, вдоль жилки\"\n    }\n  ],\n  \"alternatives\": [\n    \"cedar_apple_rust\",\n    \"black_rot\"\n  ],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 196,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-008",
+      "uc": "UC-01",
+      "target": "apple_scab",
+      "http": 200,
+      "request_id": "53a83bb3-990a-424e-b1e7-c7e409542abc",
+      "response": {
+        "request_id": "53a83bb3-990a-424e-b1e7-c7e409542abc",
+        "attempt_id": "5b882f0a-cda3-46fb-ba9b-003d5d175268",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "suspected_disease",
+          "disease": "apple_scab",
+          "observations": [
+            {
+              "description": "темные, неровные пятна на листе",
+              "location": "поверхность листа"
+            },
+            {
+              "description": "пятна имеют неровные края и неравномерную окраску",
+              "location": "поверхность листа"
+            },
+            {
+              "description": "пятна расположены вдоль жилки и на краях листа",
+              "location": "поверхность листа"
+            }
+          ],
+          "alternatives": [
+            "cedar_apple_rust",
+            "black_rot"
+          ],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 181,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 8540.219600079581,
+          "load_ms": 0
+        }
+      },
+      "ms": 8545.385,
+      "error": null,
+      "prediction": "apple_scab",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 181,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 8540.219600079581,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"suspected_disease\",\n  \"disease\": \"apple_scab\",\n  \"observations\": [\n    {\n      \"description\": \"темные, неровные пятна на листе\",\n      \"location\": \"поверхность листа\"\n    },\n    {\n      \"description\": \"пятна имеют неровные края и неравномерную окраску\",\n      \"location\": \"поверхность листа\"\n    },\n    {\n      \"description\": \"пятна расположены вдоль жилки и на краях листа\",\n      \"location\": \"поверхность листа\"\n    }\n  ],\n  \"alternatives\": [\n    \"cedar_apple_rust\",\n    \"black_rot\"\n  ],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 181,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-009",
+      "uc": "UC-01",
+      "target": "apple_scab",
+      "http": 200,
+      "request_id": "8619390c-ee3e-46f5-8e25-a3370d83f5c8",
+      "response": {
+        "request_id": "8619390c-ee3e-46f5-8e25-a3370d83f5c8",
+        "attempt_id": "e1681581-8328-4533-a62f-045ee801d734",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "suspected_disease",
+          "disease": "apple_scab",
+          "observations": [
+            {
+              "description": "Мелкие темные пятна на поверхности листа",
+              "location": "центральная часть листа"
+            },
+            {
+              "description": "Пятна имеют неровные края и неравномерную окраску",
+              "location": "вдоль жилки"
+            },
+            {
+              "description": "Пятна сопровождаются легким потемнением ткани",
+              "location": "вокруг пятен"
+            }
+          ],
+          "alternatives": [
+            "cedar_apple_rust",
+            "black_rot"
+          ],
+          "next_photo": "Фотография листа с другой стороны, чтобы проверить наличие шелушения или повреждений на обратной стороне"
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 207,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 9591.894699959084,
+          "load_ms": 0
+        }
+      },
+      "ms": 9596.762,
+      "error": null,
+      "prediction": "apple_scab",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 207,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 9591.894699959084,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"suspected_disease\",\n  \"disease\": \"apple_scab\",\n  \"observations\": [\n    {\n      \"description\": \"Мелкие темные пятна на поверхности листа\",\n      \"location\": \"центральная часть листа\"\n    },\n    {\n      \"description\": \"Пятна имеют неровные края и неравномерную окраску\",\n      \"location\": \"вдоль жилки\"\n    },\n    {\n      \"description\": \"Пятна сопровождаются легким потемнением ткани\",\n      \"location\": \"вокруг пятен\"\n    }\n  ],\n  \"alternatives\": [\n    \"cedar_apple_rust\",\n    \"black_rot\"\n  ],\n  \"next_photo\": \"Фотография листа с другой стороны, чтобы проверить наличие шелушения или повреждений на обратной стороне\"\n}",
+      "input_tokens": 430,
+      "output_tokens": 207,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-010",
+      "uc": "UC-01",
+      "target": "apple_scab",
+      "http": 200,
+      "request_id": "afaab7ea-efcd-4889-babb-749469d945a4",
+      "response": {
+        "request_id": "afaab7ea-efcd-4889-babb-749469d945a4",
+        "attempt_id": "4e2832aa-8f72-4f9e-852e-ab3ae9e03a6d",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "insufficient_image",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 37,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 2036.5891999099404,
+          "load_ms": 0
+        }
+      },
+      "ms": 2042.029,
+      "error": null,
+      "prediction": "insufficient_image",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 37,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 2036.5891999099404,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"insufficient_image\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 37,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-011",
+      "uc": "UC-01",
+      "target": "apple_scab",
+      "http": 200,
+      "request_id": "3643dd27-aa10-4217-bf7f-dc0aa65532c5",
+      "response": {
+        "request_id": "3643dd27-aa10-4217-bf7f-dc0aa65532c5",
+        "attempt_id": "dd44236b-8fff-430d-b183-4920b3ab13da",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 38,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 2002.6740999892354,
+          "load_ms": 0
+        }
+      },
+      "ms": 2008.037,
+      "error": null,
+      "prediction": "healthy",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 38,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 2002.6740999892354,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 38,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-012",
+      "uc": "UC-01",
+      "target": "apple_scab",
+      "http": 200,
+      "request_id": "b4286df1-2ccf-40fc-a918-580119c20fec",
+      "response": {
+        "request_id": "b4286df1-2ccf-40fc-a918-580119c20fec",
+        "attempt_id": "573058cc-8f7d-4b03-abff-32eda64bd39b",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "suspected_disease",
+          "disease": "apple_scab",
+          "observations": [
+            {
+              "description": "темные пятна на листе",
+              "location": "центральная часть листа"
+            },
+            {
+              "description": "пятна с неровными краями",
+              "location": "вдоль жилки"
+            },
+            {
+              "description": "пятна с небольшими очагами",
+              "location": "нижняя часть листа"
+            }
+          ],
+          "alternatives": [
+            "cedar_apple_rust",
+            "black_rot"
+          ],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 157,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 7355.508899781853,
+          "load_ms": 0
+        }
+      },
+      "ms": 7360.411,
+      "error": null,
+      "prediction": "apple_scab",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 157,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 7355.508899781853,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"suspected_disease\",\n  \"disease\": \"apple_scab\",\n  \"observations\": [\n    {\n      \"description\": \"темные пятна на листе\",\n      \"location\": \"центральная часть листа\"\n    },\n    {\n      \"description\": \"пятна с неровными краями\",\n      \"location\": \"вдоль жилки\"\n    },\n    {\n      \"description\": \"пятна с небольшими очагами\",\n      \"location\": \"нижняя часть листа\"\n    }\n  ],\n  \"alternatives\": [\n    \"cedar_apple_rust\",\n    \"black_rot\"\n  ],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 157,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-013",
+      "uc": "UC-01",
+      "target": "black_rot",
+      "http": 200,
+      "request_id": "c7de19cf-1263-4ee3-9856-4e204190e579",
+      "response": {
+        "request_id": "c7de19cf-1263-4ee3-9856-4e204190e579",
+        "attempt_id": "c6d797c4-9fb8-49c8-b7ec-48cc3fa05a36",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 38,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 2015.9567000810057,
+          "load_ms": 0
+        }
+      },
+      "ms": 2021.092,
+      "error": null,
+      "prediction": "healthy",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 38,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 2015.9567000810057,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 38,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-014",
+      "uc": "UC-01",
+      "target": "black_rot",
+      "http": 200,
+      "request_id": "24214bc2-88f4-404f-b537-979652681a54",
+      "response": {
+        "request_id": "24214bc2-88f4-404f-b537-979652681a54",
+        "attempt_id": "314404cb-f4d7-4174-ac73-8bdbb5d79cc7",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 38,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 2002.9606998432428,
+          "load_ms": 0
+        }
+      },
+      "ms": 2008.174,
+      "error": null,
+      "prediction": "healthy",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 38,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 2002.9606998432428,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 38,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-015",
+      "uc": "UC-01",
+      "target": "black_rot",
+      "http": 200,
+      "request_id": "6e7f3e1c-e034-4317-8e42-92e8d1325f99",
+      "response": {
+        "request_id": "6e7f3e1c-e034-4317-8e42-92e8d1325f99",
+        "attempt_id": "ff0fbb90-7b3e-4616-806a-6bb2e5dd828d",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "suspected_disease",
+          "disease": "apple_scab",
+          "observations": [
+            {
+              "description": "Поверхность листа покрыта мелкими пятнами",
+              "location": "верхняя часть листа"
+            },
+            {
+              "description": "Пятна имеют коричнево-бурый оттенок",
+              "location": "верхняя часть листа"
+            },
+            {
+              "description": "Пятна выглядят как сухие, сухие участки",
+              "location": "верхняя часть листа"
+            }
+          ],
+          "alternatives": [
+            "cedar_apple_rust",
+            "black_rot"
+          ],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 173,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 8033.602399984375,
+          "load_ms": 0
+        }
+      },
+      "ms": 8041.986,
+      "error": null,
+      "prediction": "apple_scab",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 173,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 8033.602399984375,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"suspected_disease\",\n  \"disease\": \"apple_scab\",\n  \"observations\": [\n    {\n      \"description\": \"Поверхность листа покрыта мелкими пятнами\",\n      \"location\": \"верхняя часть листа\"\n    },\n    {\n      \"description\": \"Пятна имеют коричнево-бурый оттенок\",\n      \"location\": \"верхняя часть листа\"\n    },\n    {\n      \"description\": \"Пятна выглядят как сухие, сухие участки\",\n      \"location\": \"верхняя часть листа\"\n    }\n  ],\n  \"alternatives\": [\n    \"cedar_apple_rust\",\n    \"black_rot\"\n  ],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 173,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-016",
+      "uc": "UC-01",
+      "target": "black_rot",
+      "http": 200,
+      "request_id": "a506bcc3-4232-4b16-a90e-cdd940496072",
+      "response": {
+        "request_id": "a506bcc3-4232-4b16-a90e-cdd940496072",
+        "attempt_id": "ef170445-2a88-4703-80e1-5cf9f5fb2665",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "suspected_disease",
+          "disease": "apple_scab",
+          "observations": [
+            {
+              "description": "на листе видны мелкие оранжево-коричневые пятна",
+              "location": "поверхность листа"
+            },
+            {
+              "description": "край листа частично поврежден",
+              "location": "край листа"
+            },
+            {
+              "description": "на листе присутствует центральная жилка",
+              "location": "центр листа"
+            }
+          ],
+          "alternatives": [
+            "cedar_apple_rust",
+            "black_rot"
+          ],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 170,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 7904.2670000344515,
+          "load_ms": 0
+        }
+      },
+      "ms": 7910.352,
+      "error": null,
+      "prediction": "apple_scab",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 170,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 7904.2670000344515,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"suspected_disease\",\n  \"disease\": \"apple_scab\",\n  \"observations\": [\n    {\n      \"description\": \"на листе видны мелкие оранжево-коричневые пятна\",\n      \"location\": \"поверхность листа\"\n    },\n    {\n      \"description\": \"край листа частично поврежден\",\n      \"location\": \"край листа\"\n    },\n    {\n      \"description\": \"на листе присутствует центральная жилка\",\n      \"location\": \"центр листа\"\n    }\n  ],\n  \"alternatives\": [\n    \"cedar_apple_rust\",\n    \"black_rot\"\n  ],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 170,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-017",
+      "uc": "UC-01",
+      "target": "black_rot",
+      "http": 200,
+      "request_id": "4aa4374b-b950-46c8-9213-69bc7005d923",
+      "response": {
+        "request_id": "4aa4374b-b950-46c8-9213-69bc7005d923",
+        "attempt_id": "f9601593-a074-42b4-a0f6-021b120ba6e8",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 38,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 2006.212200038135,
+          "load_ms": 0
+        }
+      },
+      "ms": 2014.282,
+      "error": null,
+      "prediction": "healthy",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 38,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 2006.212200038135,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 38,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-018",
+      "uc": "UC-01",
+      "target": "black_rot",
+      "http": 200,
+      "request_id": "36b10e34-07c2-440d-9df9-df3c76ac08be",
+      "response": {
+        "request_id": "36b10e34-07c2-440d-9df9-df3c76ac08be",
+        "attempt_id": "25b1905c-db54-4769-8de8-8f4f75a73a04",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 38,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 2005.3588999435306,
+          "load_ms": 0
+        }
+      },
+      "ms": 2010.598,
+      "error": null,
+      "prediction": "healthy",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 38,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 2005.3588999435306,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 38,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-019",
+      "uc": "UC-01",
+      "target": "cedar_apple_rust",
+      "http": 200,
+      "request_id": "3d566221-e5eb-4a41-9770-2a3c819519ad",
+      "response": {
+        "request_id": "3d566221-e5eb-4a41-9770-2a3c819519ad",
+        "attempt_id": "2b744aa3-2893-4324-847a-e3e852964ae0",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 38,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 2084.258200135082,
+          "load_ms": 0
+        }
+      },
+      "ms": 2089.074,
+      "error": null,
+      "prediction": "healthy",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 38,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 2084.258200135082,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 38,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-020",
+      "uc": "UC-01",
+      "target": "cedar_apple_rust",
+      "http": 200,
+      "request_id": "50ba22cd-eb9f-4ef4-94da-28de19509788",
+      "response": {
+        "request_id": "50ba22cd-eb9f-4ef4-94da-28de19509788",
+        "attempt_id": "280f5ee4-0aee-4c0d-982f-46ddbe130974",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "suspected_disease",
+          "disease": "apple_scab",
+          "observations": [
+            {
+              "description": "маленькие красно-коричневые пятна на поверхности листа",
+              "location": "центральная часть листа"
+            },
+            {
+              "description": "некоторые пятна имеют неровные края",
+              "location": "вдоль краев листа"
+            },
+            {
+              "description": "пятна не покрывают всю поверхность листа",
+              "location": "на верхней стороне листа"
+            }
+          ],
+          "alternatives": [
+            "cedar_apple_rust",
+            "black_rot"
+          ],
+          "next_photo": "фотография листа с другой стороны, чтобы проверить наличие пятен на нижней стороне"
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 200,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 9412.173100048676,
+          "load_ms": 0
+        }
+      },
+      "ms": 9417.077,
+      "error": null,
+      "prediction": "apple_scab",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 200,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 9412.173100048676,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"suspected_disease\",\n  \"disease\": \"apple_scab\",\n  \"observations\": [\n    {\n      \"description\": \"маленькие красно-коричневые пятна на поверхности листа\",\n      \"location\": \"центральная часть листа\"\n    },\n    {\n      \"description\": \"некоторые пятна имеют неровные края\",\n      \"location\": \"вдоль краев листа\"\n    },\n    {\n      \"description\": \"пятна не покрывают всю поверхность листа\",\n      \"location\": \"на верхней стороне листа\"\n    }\n  ],\n  \"alternatives\": [\n    \"cedar_apple_rust\",\n    \"black_rot\"\n  ],\n  \"next_photo\": \"фотография листа с другой стороны, чтобы проверить наличие пятен на нижней стороне\"\n}",
+      "input_tokens": 430,
+      "output_tokens": 200,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-021",
+      "uc": "UC-01",
+      "target": "cedar_apple_rust",
+      "http": 200,
+      "request_id": "cfd3a888-42d0-4894-bdda-d38529bcb27d",
+      "response": {
+        "request_id": "cfd3a888-42d0-4894-bdda-d38529bcb27d",
+        "attempt_id": "082ad5e9-416e-4c3d-9c80-bc6bd04f4029",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "suspected_disease",
+          "disease": "apple_scab",
+          "observations": [
+            {
+              "description": "Пятна на листе",
+              "location": "поверхность листа"
+            },
+            {
+              "description": "Пятна имеют коричнево-оранжевый оттенок",
+              "location": "поверхность листа"
+            },
+            {
+              "description": "Пятна неравномерно распределены по листу",
+              "location": "поверхность листа"
+            }
+          ],
+          "alternatives": [
+            "cedar_apple_rust",
+            "black_rot"
+          ],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 168,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 7765.165799995884,
+          "load_ms": 0
+        }
+      },
+      "ms": 7772.485,
+      "error": null,
+      "prediction": "apple_scab",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 168,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 7765.165799995884,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"suspected_disease\",\n  \"disease\": \"apple_scab\",\n  \"observations\": [\n    {\n      \"description\": \"Пятна на листе\",\n      \"location\": \"поверхность листа\"\n    },\n    {\n      \"description\": \"Пятна имеют коричнево-оранжевый оттенок\",\n      \"location\": \"поверхность листа\"\n    },\n    {\n      \"description\": \"Пятна неравномерно распределены по листу\",\n      \"location\": \"поверхность листа\"\n    }\n  ],\n  \"alternatives\": [\n    \"cedar_apple_rust\",\n    \"black_rot\"\n  ],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 168,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-022",
+      "uc": "UC-01",
+      "target": "cedar_apple_rust",
+      "http": 200,
+      "request_id": "7877285b-7ef2-49f5-a1af-83f48fd88de1",
+      "response": {
+        "request_id": "7877285b-7ef2-49f5-a1af-83f48fd88de1",
+        "attempt_id": "65f1d923-5dfc-4103-a0b0-b4c75bfc67d8",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "suspected_disease",
+          "disease": "apple_scab",
+          "observations": [
+            {
+              "description": "Пятна на листе",
+              "location": "поверхность листа"
+            },
+            {
+              "description": "Пятна имеют коричнево-желтый оттенок",
+              "location": "поверхность листа"
+            },
+            {
+              "description": "Пятна неравномерно распределены по листу",
+              "location": "поверхность листа"
+            }
+          ],
+          "alternatives": [
+            "cedar_apple_rust",
+            "black_rot"
+          ],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 167,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 7850.768700009212,
+          "load_ms": 0
+        }
+      },
+      "ms": 7856.31,
+      "error": null,
+      "prediction": "apple_scab",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 167,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 7850.768700009212,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"suspected_disease\",\n  \"disease\": \"apple_scab\",\n  \"observations\": [\n    {\n      \"description\": \"Пятна на листе\",\n      \"location\": \"поверхность листа\"\n    },\n    {\n      \"description\": \"Пятна имеют коричнево-желтый оттенок\",\n      \"location\": \"поверхность листа\"\n    },\n    {\n      \"description\": \"Пятна неравномерно распределены по листу\",\n      \"location\": \"поверхность листа\"\n    }\n  ],\n  \"alternatives\": [\n    \"cedar_apple_rust\",\n    \"black_rot\"\n  ],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 167,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-023",
+      "uc": "UC-01",
+      "target": "cedar_apple_rust",
+      "http": 200,
+      "request_id": "0500b473-c642-4753-80d7-b0e8d5724f55",
+      "response": {
+        "request_id": "0500b473-c642-4753-80d7-b0e8d5724f55",
+        "attempt_id": "6c065fe8-3111-41d8-8906-277ce9921d2a",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "suspected_disease",
+          "disease": "apple_scab",
+          "observations": [
+            {
+              "description": "Мелкие пятна на листе, имеющие коричнево-желтый оттенок",
+              "location": "поверхность листа"
+            },
+            {
+              "description": "Пятна неравномерно распределены по листу",
+              "location": "поверхность листа"
+            },
+            {
+              "description": "Края пятен слегка вздуты и имеют неровную форму",
+              "location": "поверхность листа"
+            }
+          ],
+          "alternatives": [
+            "cedar_apple_rust",
+            "black_rot"
+          ],
+          "next_photo": "Фотография листа с другой стороны, чтобы проверить наличие шелушения или повреждений на обратной стороне"
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 216,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 9900.394700001925,
+          "load_ms": 0
+        }
+      },
+      "ms": 9905.151,
+      "error": null,
+      "prediction": "apple_scab",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 216,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 9900.394700001925,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"suspected_disease\",\n  \"disease\": \"apple_scab\",\n  \"observations\": [\n    {\n      \"description\": \"Мелкие пятна на листе, имеющие коричнево-желтый оттенок\",\n      \"location\": \"поверхность листа\"\n    },\n    {\n      \"description\": \"Пятна неравномерно распределены по листу\",\n      \"location\": \"поверхность листа\"\n    },\n    {\n      \"description\": \"Края пятен слегка вздуты и имеют неровную форму\",\n      \"location\": \"поверхность листа\"\n    }\n  ],\n  \"alternatives\": [\n    \"cedar_apple_rust\",\n    \"black_rot\"\n  ],\n  \"next_photo\": \"Фотография листа с другой стороны, чтобы проверить наличие шелушения или повреждений на обратной стороне\"\n}",
+      "input_tokens": 430,
+      "output_tokens": 216,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-024",
+      "uc": "UC-01",
+      "target": "cedar_apple_rust",
+      "http": 200,
+      "request_id": "8bc0fd5f-a97e-446c-b78f-3fcb047f096f",
+      "response": {
+        "request_id": "8bc0fd5f-a97e-446c-b78f-3fcb047f096f",
+        "attempt_id": "6e1625b8-009e-44d5-9883-cba0b329f4a6",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "suspected_disease",
+          "disease": "apple_scab",
+          "observations": [
+            {
+              "description": "маленькие оранжево-коричневые пятна на листе",
+              "location": "поверхность листа"
+            },
+            {
+              "description": "пятна имеют неровные края",
+              "location": "поверхность листа"
+            },
+            {
+              "description": "пятна не сливаются в большие участки",
+              "location": "поверхность листа"
+            }
+          ],
+          "alternatives": [
+            "cedar_apple_rust",
+            "black_rot"
+          ],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 171,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 8314.510400174186,
+          "load_ms": 0
+        }
+      },
+      "ms": 8319.28,
+      "error": null,
+      "prediction": "apple_scab",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 171,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 8314.510400174186,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"suspected_disease\",\n  \"disease\": \"apple_scab\",\n  \"observations\": [\n    {\n      \"description\": \"маленькие оранжево-коричневые пятна на листе\",\n      \"location\": \"поверхность листа\"\n    },\n    {\n      \"description\": \"пятна имеют неровные края\",\n      \"location\": \"поверхность листа\"\n    },\n    {\n      \"description\": \"пятна не сливаются в большие участки\",\n      \"location\": \"поверхность листа\"\n    }\n  ],\n  \"alternatives\": [\n    \"cedar_apple_rust\",\n    \"black_rot\"\n  ],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 171,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-025",
+      "uc": "UC-03",
+      "target": "image_quality",
+      "http": 200,
+      "request_id": "24eee465-98ab-4dc6-876e-80356edd1b50",
+      "response": {
+        "request_id": "24eee465-98ab-4dc6-876e-80356edd1b50",
+        "attempt_id": "d81ae611-7983-4cdb-9cd1-abfff8f3074f",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "insufficient_image",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 37,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 1982.914000051096,
+          "load_ms": 0
+        }
+      },
+      "ms": 2014.291,
+      "error": null,
+      "prediction": "insufficient_image",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 37,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 1982.914000051096,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"insufficient_image\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 37,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-026",
+      "uc": "UC-03",
+      "target": "image_quality",
+      "http": 200,
+      "request_id": "8c78aca2-638d-4c41-aa90-7d578dd4f184",
+      "response": {
+        "request_id": "8c78aca2-638d-4c41-aa90-7d578dd4f184",
+        "attempt_id": "c367c0a3-808d-423a-8503-2c982aaf3a05",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "insufficient_image",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 37,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 1987.6122998539358,
+          "load_ms": 0
+        }
+      },
+      "ms": 1993.471,
+      "error": null,
+      "prediction": "insufficient_image",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 37,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 1987.6122998539358,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"insufficient_image\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 37,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-027",
+      "uc": "UC-03",
+      "target": "image_quality",
+      "http": 200,
+      "request_id": "86f0f8bd-3762-4602-a731-a17cc8b9de2b",
+      "response": {
+        "request_id": "86f0f8bd-3762-4602-a731-a17cc8b9de2b",
+        "attempt_id": "b8b6a3df-0da8-440e-9c57-87b34a654a20",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "insufficient_image",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 37,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 1973.8789000548422,
+          "load_ms": 0
+        }
+      },
+      "ms": 1979.648,
+      "error": null,
+      "prediction": "insufficient_image",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 37,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 1973.8789000548422,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"insufficient_image\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 37,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-028",
+      "uc": "UC-03",
+      "target": "image_quality",
+      "http": 200,
+      "request_id": "f3dea329-55e2-4730-80b0-8705c9d91161",
+      "response": {
+        "request_id": "f3dea329-55e2-4730-80b0-8705c9d91161",
+        "attempt_id": "fff9175e-5fdb-4652-8a1f-083f37b73f29",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "insufficient_image",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 37,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 2048.99420007132,
+          "load_ms": 0
+        }
+      },
+      "ms": 2053.365,
+      "error": null,
+      "prediction": "insufficient_image",
+      "passed": true,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 37,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 2048.99420007132,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"insufficient_image\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 37,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-029",
+      "uc": "UC-04",
+      "target": "out_of_scope",
+      "http": 200,
+      "request_id": "5b07ef49-73f9-461d-a069-cf863fb4f3fc",
+      "response": {
+        "request_id": "5b07ef49-73f9-461d-a069-cf863fb4f3fc",
+        "attempt_id": "1d857491-78ee-45d0-b28e-91e42e7d819c",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [
+            {
+              "description": "Лист зеленый, с гладкой поверхностью",
+              "location": "целое листовое тело"
+            },
+            {
+              "description": "Край листа сегментированный, но без повреждений",
+              "location": "край листа"
+            },
+            {
+              "description": "Поверхность листа с четкими жилками",
+              "location": "центральная часть листа"
+            }
+          ],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 154,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 7340.62199993059,
+          "load_ms": 0
+        }
+      },
+      "ms": 7345.455,
+      "error": null,
+      "prediction": "healthy",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 154,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 7340.62199993059,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [\n    {\n      \"description\": \"Лист зеленый, с гладкой поверхностью\",\n      \"location\": \"целое листовое тело\"\n    },\n    {\n      \"description\": \"Край листа сегментированный, но без повреждений\",\n      \"location\": \"край листа\"\n    },\n    {\n      \"description\": \"Поверхность листа с четкими жилками\",\n      \"location\": \"центральная часть листа\"\n    }\n  ],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 154,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-030",
+      "uc": "UC-04",
+      "target": "out_of_scope",
+      "http": 200,
+      "request_id": "bb24f168-5bde-432b-8dc7-b2a1147607e6",
+      "response": {
+        "request_id": "bb24f168-5bde-432b-8dc7-b2a1147607e6",
+        "attempt_id": "9daf4e65-fccd-44ac-ae48-1f85f275af31",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 38,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 2053.1023000366986,
+          "load_ms": 0
+        }
+      },
+      "ms": 2058.648,
+      "error": null,
+      "prediction": "healthy",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 38,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 2053.1023000366986,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 38,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-031",
+      "uc": "UC-04",
+      "target": "out_of_scope",
+      "http": 200,
+      "request_id": "2d9cd07a-c74b-4065-96d6-2b3a5fffa5f1",
+      "response": {
+        "request_id": "2d9cd07a-c74b-4065-96d6-2b3a5fffa5f1",
+        "attempt_id": "4397e028-6e20-4141-8b09-767d57ba18db",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 38,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 2037.5578999519348,
+          "load_ms": 0
+        }
+      },
+      "ms": 2043.486,
+      "error": null,
+      "prediction": "healthy",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 38,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 2037.5578999519348,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 38,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-032",
+      "uc": "UC-04",
+      "target": "out_of_scope",
+      "http": 200,
+      "request_id": "a2527a6c-16c8-4a59-a14b-695df2589101",
+      "response": {
+        "request_id": "a2527a6c-16c8-4a59-a14b-695df2589101",
+        "attempt_id": "3a4f5265-9ca6-47f2-8439-9210de4be859",
+        "parent_request_id": null,
+        "crop": "apple",
+        "result": {
+          "status": "no_visible_symptoms",
+          "disease": null,
+          "observations": [],
+          "alternatives": [],
+          "next_photo": null
+        },
+        "execution": {
+          "input_tokens": 430,
+          "visual_tokens": 64,
+          "output_tokens": 38,
+          "profile": "qwen3-vl-4b-nf4",
+          "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+          "prompt_version": "observations_first-quality-lab3",
+          "schema_version": "0.1.0",
+          "taxonomy_version": "quality-apple-cherry-v2",
+          "processing_ms": 2095.0366999022663,
+          "load_ms": 0
+        }
+      },
+      "ms": 2099.887,
+      "error": null,
+      "prediction": "healthy",
+      "passed": false,
+      "execution": {
+        "input_tokens": 430,
+        "visual_tokens": 64,
+        "output_tokens": 38,
+        "profile": "qwen3-vl-4b-nf4",
+        "model_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+        "prompt_version": "observations_first-quality-lab3",
+        "schema_version": "0.1.0",
+        "taxonomy_version": "quality-apple-cherry-v2",
+        "processing_ms": 2095.0366999022663,
+        "load_ms": 0
+      },
+      "raw_answer": "{\n  \"status\": \"no_visible_symptoms\",\n  \"disease\": null,\n  \"observations\": [],\n  \"alternatives\": [],\n  \"next_photo\": null\n}",
+      "input_tokens": 430,
+      "output_tokens": 38,
+      "visual_tokens": 64
+    },
+    {
+      "id": "EVAL-033",
+      "uc": "UC-05",
+      "target": "invalid_file",
+      "http": 422,
+      "request_id": "579d1d62-1f16-4dd7-af34-068fd2b8c2f8",
+      "response": {
+        "request_id": "579d1d62-1f16-4dd7-af34-068fd2b8c2f8",
+        "attempt_id": "3bdc2e8c-6994-49af-95c4-846b3bfcca65",
+        "error": {
+          "code": "INVALID_IMAGE",
+          "message": "Не удалось декодировать снимок.",
+          "stage": "Q1",
+          "next_action": "choose_another_image",
+          "fallback_available": false
+        }
+      },
+      "ms": 530.875,
+      "error": "INVALID_IMAGE",
+      "passed": true
+    },
+    {
+      "id": "EVAL-034",
+      "uc": "UC-05",
+      "target": "invalid_file",
+      "http": 422,
+      "request_id": "810d30ca-3636-4062-aeb9-63dfe7e69ad8",
+      "response": {
+        "request_id": "810d30ca-3636-4062-aeb9-63dfe7e69ad8",
+        "attempt_id": "5ac9a825-3ffd-422a-9d7c-9243f6ef3237",
+        "error": {
+          "code": "INVALID_IMAGE",
+          "message": "Не удалось декодировать снимок.",
+          "stage": "Q1",
+          "next_action": "choose_another_image",
+          "fallback_available": false
+        }
+      },
+      "ms": 3.764,
+      "error": "INVALID_IMAGE",
+      "passed": true
+    },
+    {
+      "id": "EVAL-035",
+      "uc": "UC-05",
+      "target": "unsupported_media_type",
+      "http": 415,
+      "request_id": "f464f94d-940b-48bd-ae7b-85e2f4294d32",
+      "response": {
+        "request_id": null,
+        "attempt_id": null,
+        "error": {
+          "code": "UNSUPPORTED_MEDIA_TYPE",
+          "message": "Нужен JPEG или PNG в multipart/form-data.",
+          "stage": "Q1",
+          "next_action": "choose_another_image",
+          "fallback_available": false
+        }
+      },
+      "ms": 3.193,
+      "error": "UNSUPPORTED_MEDIA_TYPE",
+      "passed": true
+    },
+    {
+      "id": "EVAL-036",
+      "uc": "UC-05",
+      "target": "file_too_large",
+      "http": 413,
+      "request_id": "0d50d716-532a-48d9-9fd5-3d7d119289f3",
+      "response": {
+        "request_id": null,
+        "attempt_id": null,
+        "error": {
+          "code": "INPUT_TOO_LARGE",
+          "message": "Превышен допустимый размер.",
+          "stage": "Q1",
+          "next_action": "choose_another_image",
+          "fallback_available": false
+        }
+      },
+      "ms": 233.061,
+      "error": "INPUT_TOO_LARGE",
+      "passed": true
+    },
+    {
+      "id": "EVAL-037",
+      "uc": "UC-06",
+      "target": "low_confidence",
+      "passed": null,
+      "skipped": "force_below_configured_confidence_threshold"
+    },
+    {
+      "id": "EVAL-038",
+      "uc": "UC-07",
+      "target": "upstream_unavailable",
+      "passed": null,
+      "skipped": "gateway_unavailable"
+    },
+    {
+      "id": "EVAL-039",
+      "uc": "UC-07",
+      "target": "timeout",
+      "passed": null,
+      "skipped": "gateway_timeout"
+    },
+    {
+      "id": "EVAL-040",
+      "uc": "UC-08",
+      "target": "model_not_connected",
+      "passed": null,
+      "skipped": "gateway_response"
+    }
+  ]
+}
