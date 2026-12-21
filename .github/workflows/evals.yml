@@ -1,0 +1,107 @@
+name: AgroCV Evals
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    name: Mini evals (Qwen replay)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # Нижняя граница по прогону от 20.12.2026. Это не порог приёмки продукта.
+      MIN_PERCENT: "55"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install HTTP test client
+        run: python -m pip install "aiohttp==3.14.5"
+      - name: Replay 20 cases through the current evaluator
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import asyncio
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          from aiohttp import web
+          from aiohttp.test_utils import TestClient, TestServer
+
+          folder = Path("tests/evals").resolve()
+          sys.path.insert(0, str(folder))
+          import run
+
+          # Каждый второй снимок в порядке ID и все четыре ошибочных файла.
+          ids = [f"EVAL-{i:03d}" for i in [*range(1, 33, 2), 33, 34, 35, 36]]
+          threshold = int(os.environ["MIN_PERCENT"])
+          if not 0 <= threshold <= 100:
+              raise ValueError("MIN_PERCENT должен быть от 0 до 100")
+
+          def index(rows):
+              data = {}
+              for row in rows:
+                  if row["id"] in data:
+                      raise ValueError("Дублируется ID " + row["id"])
+                  data[row["id"]] = row
+              return data
+
+          async def main():
+              cases = index(run.golden.validate()[0])
+              log = folder / "result" / "answers.jsonl"
+              records = index(json.loads(s) for s in log.read_text(encoding="utf-8").splitlines())
+
+              async def replay(request):
+                  form = await request.post()
+                  source = cases[current]["input"]
+                  if (set(form) != {"request_id", "crop", "image"}
+                          or form["crop"] != source["declared_crop"]
+                          or form["image"].content_type != source["mime_type"]
+                          or form["image"].file.read() != run.golden.local_file(source["file"]).read_bytes()):
+                      raise ValueError("Запрос не соответствует примеру")
+                  record = records[current]
+                  body = dict(record["response"])
+                  # Динамический UUID в локальном HTTP-ответе должен совпадать с новым запросом.
+                  body["request_id"] = form["request_id"]
+                  return web.json_response(body, status=record["http"])
+
+              app = web.Application(client_max_size=32 * 1024**2)
+              app.router.add_post("/v1/analyses", replay)
+              ok = []
+              async with TestClient(TestServer(app)) as client:
+                  for current in ids:
+                      row = await run.request(client, "/v1/analyses", cases[current])
+                      passed = row["passed"] is True
+                      ok.append(passed)
+                      print(current, "PASS" if passed else "FAIL", row.get("prediction") or row["error"])
+
+              total = sum(ok)
+              classes, rejects, files = sum(ok[:12]), sum(ok[12:16]), sum(ok[16:])
+              message = (
+                  f"### AgroCV · {total}/20 ({total/20:.0%}), порог {threshold}%\n\n"
+                  f"Классы {classes}/12 · Отказы {rejects}/4 · Файлы {files}/4\n\n"
+                  "Минимум по группам — 5/12, 2/4 и 4/4. "
+                  "Повторная оценка сохранённых ответов Qwen без запуска модели.\n\n"
+                  "Расхождения — " + (", ".join(i for i, p in zip(ids, ok) if not p) or "нет")
+              )
+              print(message)
+              if os.getenv("GITHUB_STEP_SUMMARY"):
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+                      print(message, file=out)
+              if total * 100 < threshold * 20 or classes < 5 or rejects < 2 or files < 4:
+                  print("::error::AgroCV — результат ниже общего порога или минимума группы")
+                  sys.exit(1)
+
+          asyncio.run(main())
+          PY
