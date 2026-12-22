@@ -1,5 +1,3 @@
-"""Run full-frame Qwen, release its GPU, optionally prepare SAM3 crops and repeat."""
-
 import argparse
 import asyncio
 import os
@@ -39,11 +37,7 @@ def sam_environment(python):
     env = os.environ.copy()
     if python.absolute() == Path(sys.executable).absolute():
         return env
-    active = [
-        Path(env[key]).absolute()
-        for key in ("CONDA_PREFIX", "VIRTUAL_ENV")
-        if env.get(key)
-    ]
+    active = [Path(env[key]).absolute() for key in ("CONDA_PREFIX", "VIRTUAL_ENV") if env.get(key)]
     paths = [
         p
         for p in os.get_exec_path(env)
@@ -89,9 +83,7 @@ async def pipeline(args):
         args.sam_python = sam_interpreter(args.sam_python)
         if not args.sam_checkpoint.exists():
             raise FileNotFoundError(f"No SAM3 checkpoint at {args.sam_checkpoint}")
-    out = args.out or Path("runs/lab3") / datetime.now(timezone.utc).strftime(
-        "%Y%m%dT%H%M%S%fZ"
-    )
+    out = args.out or Path("runs/lab3") / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     out.mkdir(parents=True, exist_ok=False)
     status = await evaluate(args.manifest, out / "full-frame", args.repeats)
     if args.sam_checkpoint:
@@ -115,12 +107,8 @@ async def pipeline(args):
                 sam.kill()
                 await sam.wait()
         if not (crops / "cases.json").exists():
-            raise RuntimeError(
-                f"SAM3 did not produce a manifest (exit {sam_status})"
-            )
-        paired_status = await evaluate(
-            crops / "cases.json", out / "sam3-qwen", args.repeats
-        )
+            raise RuntimeError(f"SAM3 did not produce a manifest (exit {sam_status})")
+        paired_status = await evaluate(crops / "cases.json", out / "sam3-qwen", args.repeats)
         status = status or sam_status or paired_status
     print(out)
     return status
@@ -129,15 +117,11 @@ async def pipeline(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path)
-    parser.add_argument(
-        "--manifest", type=Path, default=Path("experiments/lab3_cases.json")
-    )
+    parser.add_argument("--manifest", type=Path, default=Path("experiments/lab3_cases.json"))
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--sam-checkpoint", type=Path)
     default = (
-        "D:/CV_project/segmentation/materials/.venv-sam3"
-        if os.name == "nt"
-        else sys.executable
+        "D:/CV_project/segmentation/materials/.venv-sam3" if os.name == "nt" else sys.executable
     )
     parser.add_argument(
         "--sam-python",
