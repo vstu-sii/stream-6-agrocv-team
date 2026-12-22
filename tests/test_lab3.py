@@ -236,9 +236,11 @@ class WatchdogTests(unittest.IsolatedAsyncioTestCase):
                     )
                     processes.append(runtime.process)
 
-                with patch.object(runtime, "start", start), patch(
-                    "ml.runtime.LOAD_TIMEOUT", 0.3 if phase == "load" else 3
-                ), patch("ml.runtime.INFERENCE_TIMEOUT", 0.1):
+                 with (
+                    patch.object(runtime, "start", start),
+                    patch("ml.runtime.LOAD_TIMEOUT", 0.3 if phase == "load" else 3),
+                    patch("ml.runtime.INFERENCE_TIMEOUT", 0.1),
+                ):
                     with self.assertRaisesRegex(Fault, expected):
                         await runtime.analyze(profile, "apple", b"data", lambda _: None)
                 self.assertIsNone(runtime.loaded)
