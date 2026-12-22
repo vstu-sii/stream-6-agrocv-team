@@ -1,0 +1,18 @@
+{
+  "version": "2.0",
+  "base": "../cases.jsonl",
+  "extension": "follow-ups.jsonl",
+  "base_cases": 40,
+  "new_cases": 22,
+  "total": 62,
+  "by_scenario": {
+    "false_refusal": 1,
+    "missed_symptoms": 6,
+    "wrong_primary": 7,
+    "retake": 4,
+    "wrong_crop": 4
+  },
+  "new_images": 0,
+  "new_model_runs": 0,
+  "base_sha256": "45f41b57719fd01b34de3581246cc2ccd8872fa386c0a0e6b54f3a4b75388b6d"
+}

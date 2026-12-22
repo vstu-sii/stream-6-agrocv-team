@@ -1,58 +1,20 @@
-# Источники и границы доказательств
+# Основания подготовки третьей лабораторной
 
-Проверено 25.10.2026. Это краткая опора PRODUCT / VO, не замена техническому ресёрчу AI Engineer. Ссылки прочитаны, датасеты не скачивались, обучение не запускалось.
-
-## Требования курса
-
-| Источник | Для чего используем |
+| Материал | Применение |
 | --- | --- |
-| [Лаба 1](https://sii.sergeivolchkov.ru/labs/lab1) | Пять результатов PRODUCT / VO, шаги роли, критерии готовности |
-| [Цикл работы с агентом](https://sii.sergeivolchkov.ru/materials/agent/workflow) | Бриф, контекст, проверка результата человеком |
-| [Память и контекст](https://sii.sergeivolchkov.ru/materials/agent/context) | Общая память AGENTS.md и разделение краткого контекста с подробными документами |
-| [Единый язык](https://sii.sergeivolchkov.ru/materials/use-cases/glossary) | Определения, имена в коде, различение похожих сущностей |
-| [Use cases](https://sii.sergeivolchkov.ru/materials/use-cases/writing) | Понятный пользователю сценарий и исключения; подробные UC относятся к следующей лабе |
-| [Работа с моделью](https://sii.sergeivolchkov.ru/materials/ai/working-with-model) | Baseline, собственные контрольные примеры, качество, задержка и стоимость |
-| [Оценивание](https://sii.sergeivolchkov.ru/materials/labs/grading-system) | Отдельный PR роли, баллы агента и отдельная приёмка человеком |
+| [Лаба 3](https://sii.sergeivolchkov.ru/labs/lab3) | Три результата PRODUCT / VO, валидация прототипа, разбор ошибок и следующий спринт |
+| [Use cases](https://sii.sergeivolchkov.ru/materials/use-cases/writing) | Связь пользовательской цели, исключений и проверки |
+| [Работа с моделью](https://sii.sergeivolchkov.ru/materials/ai/working-with-model) | Baseline, сравнение на данных задачи и обоснование дообучения |
+| [Evals](https://sii.sergeivolchkov.ru/materials/quality/evals) | Контрольные примеры, независимость эталонов и реальные пороги регрессии |
+| [Compose](https://sii.sergeivolchkov.ru/materials/docker/compose) | Полный контур запуска, а не отдельная модель или заглушка интерфейса |
+| [Трассировка](https://sii.sergeivolchkov.ru/materials/observability/langfuse) | Связанные идентификаторы, версия модели, длительность и стоимость |
 
-## Предметные источники
+Задание, все шаги PRODUCT / VO и DoD третьей лабы прочитаны 31.10.2026. Предметный охват и сценарии перенесены из второй лабы без расширения культур. Внешние материалы описывают требования и методы, но не доказывают, что наш прототип запускался или достиг показателей.
 
-### S1. Mohanty, Hughes, Salathé, 2016
+Примеры курса с LLM не требуют добавлять LLM в задачу классификации изображения. Если используется обычный CV-классификатор, фиксируются версия весов, предобработка, классы и время инференса; неприменимость токенов обосновывается фактическим типом модели. При наличии LLM нужны реальные токены и трассировка её вызовов. Окончательный способ подтверждения критериев согласуется с техническими ролями и требованиями курса.
 
-[Using Deep Learning for Image-Based Plant Disease Detection](https://doi.org/10.3389/fpls.2016.01419).
+- [Docker: основы](https://sii.sergeivolchkov.ru/materials/docker/basics) — упаковка серверного приложения.
+- [Docker Compose](https://sii.sergeivolchkov.ru/materials/docker/compose) — воспроизводимый совместный запуск.
+- [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) — выбранная модель; порядок интеграции описан в model-usage.md.
 
-Авторы исследуют обучение классификаторов по изображениям листьев. Они отмечают существенное ухудшение результата на снимках из условий, отличающихся от обучающих. Вывод для нашего плана: отдельная проверка бытовых снимков необходима. Статья не устанавливает качество нашей будущей модели, спрос нашего сегмента или достижимость целей PRD.
-
-### S2. Репозиторий PlantVillage
-
-[PlantVillage-Dataset](https://github.com/spMohanty/PlantVillage-Dataset), [каталог цветных изображений](https://github.com/spMohanty/PlantVillage-Dataset/tree/master/raw/color).
-
-В каталоге есть категории яблони `healthy`, `Apple_scab`, `Black_rot`, `Cedar_apple_rust`. На их основе предложен ограниченный охват MVP. До использования AI Engineer должен проверить конкретную версию, лицензионные условия, объёмы, качество меток и разбиение по листьям. Наличие каталогов не доказывает пригодность для реального приложения.
-
-### S3. Репозиторий авторов PlantDoc
-
-[PlantDoc-Dataset](https://github.com/pratikkayal/PlantDoc-Dataset).
-
-Авторы публикуют набор с изображениями из интернета; репозиторий указывает CC BY 4.0. Это кандидат для проверки переноса на иные изображения, а не уже выбранный независимый тест. Нужно проверить соответствие четырём классам, исходные источники, атрибуцию и пересечения с обучением. Наши разрешённые бытовые фото могут дать дополнительный контроль, но пока не собраны.
-
-### S4. University of Minnesota Extension — болезни яблони
-
-- [Пятна и другие изменения листьев](https://apps.extension.umn.edu/garden/diagnose/plant/fruit/apple/leavesspots.html): признаки парши, Black rot, Cedar apple rust и мучнистой росы.
-- [Увядание и потемнение листьев](https://apps.extension.umn.edu/garden/diagnose/plant/fruit/apple/leavesbrown.html): в том числе бактериальный ожог.
-- [Cedar apple rust и родственные ржавчины](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/cedar-apple-rust): основание не обобщать конкретный класс датасета на все виды ржавчины.
-
-Это университетские справочные материалы, а не доказательство локальной распространённости и не наши результаты распознавания. Краткая выжимка и охват модели: [apple-diseases.md](apple-diseases.md).
-
-## Целевые показатели
-
-80% North Star, 0,80 Macro-F1, 10 секунд, 0,50 ₽, размеры пилота и пороги H1–H5 заданы для проверки MVP. Это проектные цели, а не доказанные источниками нормы или результаты измерений. Подход — существующие модели и дообучение на открытых датасетах при необходимости.
-
-## Публичные пользовательские случаи S01–S05
-
-Изучены обращения на 7dach, Reddit и Ask Extension. [Реестр с прямыми ссылками](public-research.md) содержит пять случаев, даты, уровень доступа и ограничения. [insights.md](insights.md) связывает их с вопросами исследования и решениями. Это вторичные данные о поведении пользователей, не справочные диагнозы, не интервью и не разрешение использовать фотографии для обучения.
-
-## Что ещё проверить с другими ролями
-
-- AI Engineer: выбор существующей модели, необходимость дообучения, лицензии и пригодность открытых данных, воспроизводимость, независимый тест и калибровка уверенности.
-- Quality: независимость эталонов, состав отрицательных случаев и пороги отказа; кто проверит названия болезней.
-- Delivery: доступное размещение, модель нагрузки, реальная стоимость и время ответа; удаление временных фото.
-- PRODUCT: доступ к настоящим респондентам и ценность выбранного сценария.
+[Диаграмма в PlantUML Online](https://www.plantuml.com/plantuml/uml/ZLFTQXf15BxVfpYrD-t5IgBcXn02qU9LAHH9RcekfZgQ9JeJPaTiMWh-G59e8L1wtKBR1rXDjh59DAzmverwPZUQDJMqTtlcVEVxEHuV7IfMRp9ei2FPqk0tkMQ2EGrUqw0bAA--hw7gALxHdXIEV-29GwPO4_nzLfLjJzIXnXe-JtIglCPQ3LsKGhzWJGub9lmILrvjCQRalUMmd4iq3rdbWDLvIHyrE5Xb9kgDfCAsKh9Ta0sfu75kVNLfjPXeiegMAYzLbQjRI2QNMryf920jdrUOp_EaKrUo9Qgtm6Ack5RSNW1CigrarbRNymdGpE4YKUrf2e5VS8G1dk4O9wPhUbHTOW0um0bUOOWNr0ZnDr0nidtpYSeXc5D2N15cZ2F7YO912Z_JKu3dXA1HSpo7IW7pGRO5LyxCLZGIui0rtPYTYckhVhx0rAWidk30T30mVR8LcWxW26YIld0OrqDu9Yi7N3rDmJi7fak2r4x1NLfE0twpgKpVd90SHG6yeTcGv8R4sh6FrZjb79kF53fgNf0SFL4hCBsom1kSt6sZFvUnB5oN4D_9zObr397Rhlb0Q4j547EwKHOqQCi1COVqtJMdGAPwqTWunc58iB_amQhR7uWM4E0uskbEOMdvVjOCPVqn8uopFXo6jamBcE2rZTEDrA_nqlIdz9dxz5cY_sgERnF5YqpSooG-b0MA64mviyvxnudE0Lmtpf2iCdDLrh5Fa4vlHKZOWCrD_aPpKTtQAejN_xNEFSkHVPZZNxlUSnmXDOVNKclP15cRBlvbcukik_lSpUNf0EbkubMCwJ2cRiX1C7Uf6DxTQfeuy2UPxTdVmcgTcGuP-KLVipWdyHHUmFnV8ErG0B36_W00). Исходник, SVG и PNG входят в пакет.
