@@ -101,8 +101,10 @@ def prepare(manifest, checkpoint, output):
         )
         start = time.perf_counter()
         try:
-            with decode_image(data) as image, torch.inference_mode(), torch.autocast(
-                "cuda", dtype=torch.bfloat16
+            with (
+                decode_image(data) as image,
+                torch.inference_mode(),
+                torch.autocast("cuda", dtype=torch.bfloat16),
             ):
                 prediction = segment(image)
                 box = leaf_box(prediction, image.size)
