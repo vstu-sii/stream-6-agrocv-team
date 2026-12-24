@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import shlex
 import subprocess
 import tempfile
 from pathlib import Path
@@ -20,7 +21,11 @@ def call(root, args, timeout):
     env.pop("INFERENCE_TOKEN", None)
     env["HF_HUB_OFFLINE"] = "1"
     with subprocess.Popen(
-        args, cwd=root, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+        args,
+        cwd=root,
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=None if args[0] == "wsl.exe" else subprocess.DEVNULL,
     ) as command:
         try:
             return command.wait(timeout=timeout)
@@ -67,32 +72,24 @@ def predict(root, manifest, directory, uid):
 
 
 def segment(root, folder):
-    # Bash получает пути как позиционные аргументы, без подстановки в код.
-    script = """set -e
-cd "$1"
-if test -f ./sam3-env.sh; then source ./sam3-env.sh; fi
-HF_HUB_OFFLINE=1 timeout 300 "$2" -m experiments.sam3_crops --checkpoint "$3" \\
---manifest "$4/cases.json" --out "$4/crops"
-"""
-    code = call(
-        root,
-        [
-            "wsl.exe",
-            "-d",
-            os.environ["WSL_DISTRO"],
-            "--",
-            "bash",
-            "-c",
-            script,
-            "agrocv",
-            windows_to_linux(root),
-            os.getenv("SAM_PYTHON", ".venv-sam3/bin/python"),
-            os.getenv("SAM_CHECKPOINT", "weights/sam3.pt"),
-            windows_to_linux(folder),
-        ],
-        320,
+    # Pass one quoted command so sourcing sam3-env.sh cannot change its arguments.
+    q = shlex.quote
+    directory = windows_to_linux(folder)
+    python = os.getenv("SAM_PYTHON") or ".venv-sam3/bin/python"
+    checkpoint = os.getenv("SAM_CHECKPOINT") or "weights/sam3.pt"
+    script = (
+        f"set -e; cd {q(windows_to_linux(root))}; "
+        "if test -f ./sam3-env.sh; then source ./sam3-env.sh; fi; "
+        f"HF_HUB_OFFLINE=1 timeout 300 {q(python)} -m experiments.sam3_crops "
+        f"--checkpoint {q(checkpoint)} --manifest {q(directory + '/cases.json')} "
+        f"--out {q(directory + '/crops')}"
     )
+    args = ["wsl.exe", "-d", os.environ["WSL_DISTRO"], "--exec", "bash", "-c", script]
+    code = call(root, args, 320)
     cases = folder / "crops" / "cases.json"
+    if not cases.is_file():
+        log.error("SAM3 exit=%s, missing crops/cases.json", code)
+        raise RuntimeError(f"SAM3 produced no manifest (exit {code})")
     (row,) = json.loads(cases.read_text(encoding="utf-8"))
     if code == 1 and row.get("sam3_error") == "no_leaf":
         return None
@@ -116,9 +113,16 @@ def pipeline(root, workspace, data, uid):
         yield {"stage": "original"}
         first = predict(root, manifest, folder / "original", uid)
         yield {"stage": "segmentation"}
-        crop = segment(root, folder)
         second = None
-        if crop:
-            yield {"stage": "crop"}
-            second = predict(root, crop, folder / "crop", uid)
-    yield {"first": first, "second": second}
+        failed_stage = None
+        stage = "segmentation"
+        try:
+            crop = segment(root, folder)
+            if crop:
+                stage = "crop"
+                yield {"stage": stage}
+                second = predict(root, crop, folder / "crop", uid)
+        except Exception as exc:
+            log.warning("diagnosis=%s stage=%s failed (%s)", uid, stage, type(exc).__name__)
+            failed_stage = stage
+    yield {"first": first, "second": second, "failed_stage": failed_stage}

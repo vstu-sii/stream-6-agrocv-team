@@ -23,7 +23,11 @@ async def sweep():
     while True:
         if not lock.locked():
             for folder in workspace.glob("attempt-*"):
-                if folder.is_dir() and not folder.is_symlink() and not folder.is_junction():
+                if (
+                    folder.is_dir()
+                    and not folder.is_symlink()
+                    and not (getattr(folder.lstat(), "st_file_attributes", 0) & 1024)
+                ):
                     shutil.rmtree(folder, ignore_errors=True)
         await asyncio.sleep(60)
 

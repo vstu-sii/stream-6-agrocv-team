@@ -57,6 +57,8 @@ class ApiTests(unittest.TestCase):
             ("blur", "retake"),
             ("uncertain", "retake"),
             ("error", None),
+            ("crop_error", "fallback_crop"),
+            ("sam_error", "fallback_segmentation"),
         ]:
             with self.subTest(scenario=scenario):
                 response = upload(self.client, scenario)
@@ -65,7 +67,8 @@ class ApiTests(unittest.TestCase):
                 row = wait(self.client, url)
                 self.assertEqual(row["source"], source)
                 self.assertEqual(row["state"], "completed" if source else "failed")
-                if scenario == "success":
+                self.assertEqual(bool(row["warning"]), scenario in ("crop_error", "sam_error"))
+                if scenario in ("success", "crop_error", "sam_error"):
                     self.assertIn("парша", row["result"])
                 if not source:
                     self.assertIsNone(row["result"])

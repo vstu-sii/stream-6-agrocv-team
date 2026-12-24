@@ -13,7 +13,7 @@ from PIL import Image
 
 from . import config, inference
 from .database import connect, initialize, purge
-from .models import LABELS, Feedback, decide
+from .models import LABELS, WARNINGS, Feedback, decide
 
 LIMIT = 10 * 1024**2
 tasks = set()
@@ -222,6 +222,7 @@ async def status(uid: UUID, request: Request):
             "stage": stages.get(str(uid)),
             "result": LABELS.get(row["result"]),
             "source": row["source"],
+            "warning": WARNINGS.get(row["source"]),
             "error": row["error"],
             "duration_ms": row["duration_ms"],
             "mode": row["model_version"],
