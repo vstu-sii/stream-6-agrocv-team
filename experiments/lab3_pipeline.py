@@ -2,13 +2,14 @@ import argparse
 import asyncio
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from api.server import local_service
-from experiments.lab3 import run
 from ml.contract import PRIMARY
 from ml.tracing.__main__ import dashboard
+
+from experiments.lab3 import run
 
 
 def sam_interpreter(path):
@@ -83,7 +84,7 @@ async def pipeline(args):
         args.sam_python = sam_interpreter(args.sam_python)
         if not args.sam_checkpoint.exists():
             raise FileNotFoundError(f"No SAM3 checkpoint at {args.sam_checkpoint}")
-    out = args.out or Path("runs/lab3") / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    out = args.out or Path("runs/lab3") / datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     out.mkdir(parents=True, exist_ok=False)
     status = await evaluate(args.manifest, out / "full-frame", args.repeats)
     if args.sam_checkpoint:

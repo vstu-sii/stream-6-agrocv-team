@@ -6,14 +6,13 @@ import hashlib
 import hmac
 import os
 import secrets
+from contextlib import asynccontextmanager
 from email import policy
 from email.parser import BytesParser
-from contextlib import asynccontextmanager
 from pathlib import Path
 from uuid import UUID, uuid4
 
 from aiohttp import web
-
 from ml.contract import (
     FALLBACK,
     MAX_BODY,

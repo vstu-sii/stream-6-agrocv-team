@@ -4,10 +4,11 @@ import hashlib
 import time
 from importlib.metadata import version
 
-from experiments.run_probe import DEFAULT_CLASSES, SYSTEM, make_prompt
-from experiments.lab2_spikes import strict_answer
 from experiments import run_probe
-from ml.contract import Fault, VERSION
+from experiments.lab2_spikes import strict_answer
+from experiments.run_probe import DEFAULT_CLASSES, SYSTEM, make_prompt
+
+from ml.contract import VERSION, Fault
 
 PROMPT_VERSION = "observations_first-lab1"
 TAXONOMY = "apple-cherry-v1"

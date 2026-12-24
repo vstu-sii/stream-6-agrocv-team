@@ -3,11 +3,10 @@
 import hashlib
 import json
 from io import BytesIO
-from pathlib import Path
-
-from PIL import ImageFilter
 
 from ml.contract import decode_image
+from PIL import ImageFilter
+
 from experiments.run_probe import DEFAULT_CLASSES, STATUSES
 
 

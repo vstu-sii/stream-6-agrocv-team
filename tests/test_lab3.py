@@ -14,15 +14,14 @@ from uuid import uuid4
 import aiohttp
 import yaml
 from aiohttp.test_utils import TestClient, TestServer
-from jsonschema import Draft202012Validator
-from PIL import Image
-
 from api.server import Service, create_app
+from jsonschema import Draft202012Validator
 from ml.contract import FALLBACK, PRIMARY, REVISION, Fault, profiles
 from ml.models.baseline import validate
 from ml.runtime import Runtime
 from ml.tracing import Tracing
 from ml.tracing.__main__ import dashboard
+from PIL import Image
 
 RESULT = {
     "status": "suspected_disease",
@@ -226,7 +225,7 @@ class WatchdogTests(unittest.IsolatedAsyncioTestCase):
                     script = "print('{\"ready\": {}}', flush=True); " + script
                 processes = []
 
-                async def start(_profile):
+                async def start(_profile, runtime=runtime, script=script, processes=processes):
                     runtime.process = await asyncio.create_subprocess_exec(
                         sys.executable,
                         "-c",
@@ -236,12 +235,12 @@ class WatchdogTests(unittest.IsolatedAsyncioTestCase):
                     )
                     processes.append(runtime.process)
 
-                 with (
+                with (
                     patch.object(runtime, "start", start),
                     patch("ml.runtime.LOAD_TIMEOUT", 0.3 if phase == "load" else 3),
                     patch("ml.runtime.INFERENCE_TIMEOUT", 0.1),
+                    self.assertRaisesRegex(Fault, expected),
                 ):
-                    with self.assertRaisesRegex(Fault, expected):
-                        await runtime.analyze(profile, "apple", b"data", lambda _: None)
+                    await runtime.analyze(profile, "apple", b"data", lambda _: None)
                 self.assertIsNone(runtime.loaded)
                 self.assertIsNotNone(processes[0].returncode)

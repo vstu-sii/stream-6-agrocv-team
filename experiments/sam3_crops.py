@@ -8,8 +8,9 @@ import os
 import time
 from pathlib import Path
 
-from experiments.lab3_data import image_bytes, load_cases
 from ml.contract import decode_image
+
+from experiments.lab3_data import image_bytes, load_cases
 
 
 def leaf_box(output, size):
@@ -47,8 +48,8 @@ def load_segmenter(checkpoint):
             )[0]
 
     else:
-        from sam3.model_builder import build_sam3_image_model
         from sam3.model.sam3_image_processor import Sam3Processor
+        from sam3.model_builder import build_sam3_image_model
 
         model = build_sam3_image_model(
             checkpoint_path=str(checkpoint), load_from_HF=False, device="cuda"

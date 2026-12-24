@@ -6,17 +6,17 @@ import hashlib
 import json
 import math
 import time
-from io import BytesIO
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from io import BytesIO
 from pathlib import Path
 from statistics import median
 from uuid import uuid4
 
 import aiohttp
+from ml.contract import PRIMARY
 
 from experiments.lab3_data import image_bytes, load_cases
-from ml.contract import PRIMARY
 
 
 def summarize(rows, planned):
@@ -124,7 +124,7 @@ async def run(args):
     traces = trace_path.open(encoding="utf-8") if trace_path.exists() else None
     if traces:
         traces.seek(0, 2)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     output = args.out or args.run_dir / stamp
     output.mkdir(parents=True, exist_ok=False)
     rows = []
