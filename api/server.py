@@ -13,7 +13,6 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 from aiohttp import web
-
 from ml.contract import (
     FALLBACK,
     MAX_BODY,

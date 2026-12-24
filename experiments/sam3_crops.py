@@ -8,8 +8,9 @@ import os
 import time
 from pathlib import Path
 
-from experiments.lab3_data import image_bytes, load_cases
 from ml.contract import decode_image
+
+from experiments.lab3_data import image_bytes, load_cases
 
 
 def leaf_box(output, size):

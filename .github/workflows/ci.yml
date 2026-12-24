@@ -32,7 +32,7 @@ jobs:
       - name: Ruff check
         run: ruff check .
       - name: Delivery tests
-        run: python -m unittest discover -s tests -v
+        run: python -m unittest tests.test_api tests.test_architecture tests.test_database tests.test_host -v
 
   ai-contract:
     name: AI API and trace integration (CPU)
@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: "${{ env.PYTHON_VERSION }}"
       - run: pip install -r requirements-test.txt && pip check
-      - run: python -m unittest discover -s tests/ai -v
+      - run: python -m unittest tests.test_lab3 tests.ai.test_ai_integration -v
 
   format:
     name: Format (ruff format --check)

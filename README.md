@@ -4,7 +4,7 @@
 [![Статус](https://img.shields.io/badge/status-in_development-yellow)](https://github.com/vstu-sii/stream-6-agrocv-team)
 [![Курс](https://img.shields.io/badge/course-SII_2026-blue)](https://sii.sergeivolchkov.ru)
 
-Проект курса «Системы искусственного интеллекта».
+Проект курса «Системы искусственного интеллекта». 2026, 6 курс · AgroCV Team · stream-6-agrocv-team.
 
 ## О проекте
 
@@ -73,7 +73,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt ruff==0.17.1
 ruff check .
 ruff format --check .
-python -m unittest discover -s tests -v
+python -m unittest tests.test_api tests.test_architecture tests.test_database tests.test_host -v
 npx --yes aact@beta check
 docker compose -f compose.dev.yml config -q
 docker compose up -d --build --wait
@@ -93,7 +93,7 @@ docker compose exec -T api python scripts/check_storage.py ВАШ_UUID
 ```powershell
 python -m venv .venv-ai
 .venv-ai/Scripts/python -m pip install -r requirements-test.txt
-.venv-ai/Scripts/python -m unittest discover -s tests/ai -v
+.venv-ai/Scripts/python -m unittest tests.test_lab3 tests.ai.test_ai_integration -v
 ```
 
 В Linux вместо `.venv-ai/Scripts/python` используйте `.venv-ai/bin/python`.
@@ -113,7 +113,7 @@ python -m venv .venv-ai
 - [C4-архитектура — Context и Container в PlantUML и SVG](docs/architecture/README.md)
 - [Архитектурные решения (ADR)](docs/adr/)
 - [Схема базы данных](database/schema.sql) и [диаграмма связей (ERD)](database/erd.svg)
-- [Скриншоты ЛР 2](frontend/prototype/screenshots/)
+- [Концепты интерфейса ЛР 2](frontend/prototype/screenshots/)
 - [Критерии качества](docs/quality/)
 - [Руководство по запуску и развёртыванию](docs/deploy.md)
 

@@ -14,9 +14,9 @@ from statistics import median
 from uuid import uuid4
 
 import aiohttp
+from ml.contract import PRIMARY
 
 from experiments.lab3_data import image_bytes, load_cases
-from ml.contract import PRIMARY
 
 
 def summarize(rows, planned):

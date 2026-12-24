@@ -4,10 +4,10 @@ import hashlib
 import json
 from io import BytesIO
 
+from ml.contract import decode_image
 from PIL import ImageFilter
 
 from experiments.run_probe import DEFAULT_CLASSES, STATUSES
-from ml.contract import decode_image
 
 
 def load_cases(path):

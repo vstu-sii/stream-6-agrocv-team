@@ -1,5 +1,3 @@
-"""Run full-frame Qwen, release its GPU, optionally prepare SAM3 crops and repeat."""
-
 import argparse
 import asyncio
 import os
@@ -8,9 +6,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from api.server import local_service
-from experiments.lab3 import run
 from ml.contract import PRIMARY
 from ml.tracing.__main__ import dashboard
+
+from experiments.lab3 import run
 
 
 def sam_interpreter(path):
@@ -45,7 +44,13 @@ def sam_environment(python):
         for p in os.get_exec_path(env)
         if p and not any(Path(p).absolute().is_relative_to(prefix) for prefix in active)
     ]
-    for key in ("CONDA_PREFIX", "CONDA_DEFAULT_ENV", "VIRTUAL_ENV", "PYTHONHOME", "PYTHONPATH"):
+    for key in (
+        "CONDA_PREFIX",
+        "CONDA_DEFAULT_ENV",
+        "VIRTUAL_ENV",
+        "PYTHONHOME",
+        "PYTHONPATH",
+    ):
         env.pop(key, None)
     prefix = python.absolute().parent
     sam_paths = [str(prefix)]

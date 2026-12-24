@@ -7,12 +7,11 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
-from fastapi.testclient import TestClient
-from PIL import Image
-
 from backend import config
 from backend.database import purge
 from backend.main import app, store
+from fastapi.testclient import TestClient
+from PIL import Image
 
 
 def picture():

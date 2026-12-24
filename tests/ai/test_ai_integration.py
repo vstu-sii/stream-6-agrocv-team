@@ -7,10 +7,9 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
-from test_lab3 import StubRuntime
-
 from experiments.lab3_pipeline import evaluate
 from host.pipeline import predict
+from tests.test_lab3 import StubRuntime
 
 
 class AiIntegration(unittest.IsolatedAsyncioTestCase):
