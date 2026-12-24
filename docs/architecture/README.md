@@ -1,34 +1,57 @@
-# Архитектура AgroCV
+# Архитектура AgroCV · Delivery, ЛР 2
 
-Диаграммы ведём как код в PlantUML. Файлы `.puml` — источники истины;
-SVG в `rendered/` собраны из этих исходников и удобны для просмотра.
+## C4 Context
 
-| Диаграмма | Исходник | Рендер |
+Садовод загружает фотографию листа, получает предварительный результат,
+смотрит сведения о препаратах и ведёт журнал. Веса и справочные данные
+размещает команда. Во время запроса система не обращается к внешним поставщикам.
+
+[Исходник Context](c4-context.puml) · [Открыть SVG](rendered/c4-context.svg)
+
+![Контекст AgroCV](rendered/c4-context.svg)
+
+## C4 Container
+
+[Исходник Container](c4-container.puml) · [Открыть SVG](rendered/c4-container.svg)
+
+![Целевые контейнеры AgroCV](rendered/c4-container.svg)
+
+| Граница | Целевая система | Стенд ЛР 2 |
 |---|---|---|
-| C4 Level 1 — системный контекст | [c4-context.puml](c4-context.puml) | [rendered/c4-context.svg](rendered/c4-context.svg) |
-| C4 Level 2 — контейнеры | [c4-container.puml](c4-container.puml) | [rendered/c4-container.svg](rendered/c4-container.svg) |
-| ERD | [../../database/erd.puml](../../database/erd.puml) | пока не генерируется в репозитории |
+| web | Браузерный клиент на TypeScript и React передаёт фото и данные журнала в API | Nginx раздаёт HTML, CSS и демонстрационные сценарии |
+| api | FastAPI управляет локальной диагностикой, справочником и журналом | FastAPI читает SQLite и имитирует ответы диагностики |
+| SQLite | Единственное хранилище прикладных данных | Файл `/data/agrocv.db` в томе `db-data` |
 
-Контекст показывает пользователей, AgroCV как систему и внешние интеграции.
-Диаграмма контейнеров раскрывает исполняемые части системы, хранилище и связи
-между ними. Внутренние контейнеры — проектная модель; dev-окружение пока
-поднимает заглушки, а не реализует все эти сервисы.
+В [C4](https://c4model.com/abstractions/container) границами служат приложения
+и хранилища. На L2 три элемента внутри AgroCV. Docker Compose запускает два
+сервиса, поскольку SQLite открывается библиотекой внутри API. Том обеспечивает
+сохранность файла при пересоздании контейнера. Веб-клиент не имеет доступа к тому.
 
-## Проверки
+### Два пути через систему
 
-Правила aact применяются к [диаграмме контейнеров](c4-container.puml) через
-`aact.config.ts` в корне репозитория:
+1. **Диагностика.** Браузер отправляет фото и культуру. API возвращает результат
+   в том же запросе. Если модель занята, пользователь видит сообщение и сам
+   повторяет попытку. Модель не назначает препараты.
+2. **Журнал.** Садовод выбирает культуру и препарат, вводит фактическую дозировку
+   и при желании заметку. Диагноз можно пропустить. Если он указан, БД проверяет
+   совпадение культуры. [ERD](../../database/erd.svg) · [Исходник](../../database/erd.puml).
+
+На L2 не выделяем обработчики запросов, адаптеры и репозитории. Управление
+процессом модели описано в [ADR 1](../adr/runtime-split.md), границы системы
+в [ADR 2](../adr/external-integrations.md), хранение в [ADR 3](../adr/data-access.md).
+
+## Воспроизведение проверки
+
+Из корня проекта в PowerShell с Docker и Node.js 22+ выполните
 
 ```powershell
+docker run --rm -v "$($PWD.Path):/data" plantuml/plantuml -charset UTF-8 -tsvg -o rendered /data/docs/architecture/c4-context.puml /data/docs/architecture/c4-container.puml
+docker run --rm -v "$($PWD.Path):/data" plantuml/plantuml -charset UTF-8 -tsvg /data/database/erd.puml
+npx --yes aact@beta model
 npx --yes aact@beta check
 ```
 
-Для локального рендеринга из корня репозитория нужен Docker Desktop:
-
-```powershell
-$repoPath = (Get-Location).Path
-docker run --rm -v "${repoPath}:/data" plantuml/plantuml -charset UTF-8 -tsvg -o rendered /data/docs/architecture/c4-context.puml /data/docs/architecture/c4-container.puml
-```
-
-Команда использует C4 PlantUML из стандартной библиотеки образа и записывает
-результаты в `docs/architecture/rendered/`.
+[Конфигурация AACT](../../aact.config.ts) читает Container. Ожидаются один
+человек, два приложения, одна БД и три связи. Тег `repo` отмечает единственного
+владельца БД на этом уровне. Проверка структуры не подтверждает качество модели
+или доступность публичного сервера.
