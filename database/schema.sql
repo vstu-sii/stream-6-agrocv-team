@@ -1,93 +1,67 @@
--- Здесь зафиксировано то, что планируется хранить.
--- Диаграмма ERD: docs/architecture/erd.puml
--- Решение о владельце данных: docs/adr/data-access.md
--- Владелец базы — репозиторий диагнозов (docs/architecture/c4-container.puml),
--- поэтому миграции расположены здесь и применяются им же.
-
-BEGIN;
-
--- Справочники -------------------------------------------------------------
-
+-- SQLite. API применяет схему и начальные данные в одной транзакции.
+-- Связи показаны в database/erd.puml. Время хранится в UTC.
 CREATE TABLE plants (
-    id          uuid PRIMARY KEY,
-    name_ru     varchar(120) NOT NULL,
-    name_latin  varchar(120)
+    id INTEGER PRIMARY KEY,
+    name_ru TEXT NOT NULL UNIQUE,
+    name_latin TEXT
 );
 
 CREATE TABLE diseases (
-    id          uuid PRIMARY KEY,
-    name        varchar(160) NOT NULL,
-    kind        varchar(32)  NOT NULL,   -- disease | pest | deficiency
-    description text
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    kind TEXT NOT NULL CHECK (kind IN ('disease', 'pest', 'deficiency')),
+    description TEXT
 );
 
 CREATE TABLE drugs (
-    id                uuid PRIMARY KEY,
-    name              varchar(160) NOT NULL,
-    active_substance  varchar(160),
-    dosage_min        varchar(80),
-    dosage_max        varchar(80),
-    waiting_days      int NOT NULL DEFAULT 0,
-    source_updated_at timestamptz
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    active_substance TEXT,
+    category TEXT NOT NULL,
+    description TEXT,
+    source TEXT NOT NULL,
+    source_updated_at TEXT NOT NULL,
+    is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1))
 );
 
--- Рабочие данные ---------------------------------------------------------
-
+-- Без оригинала, пути к файлу и EXIF.
 CREATE TABLE photos (
-    id           uuid PRIMARY KEY,
-    file_name    varchar(255) NOT NULL,
-    content_type varchar(120) NOT NULL,
-    size_bytes   int NOT NULL,
-    sha256       char(64) NOT NULL,
-    uploaded_at  timestamptz NOT NULL DEFAULT now()
+    id INTEGER PRIMARY KEY,
+    content_type TEXT NOT NULL,
+    size_bytes INTEGER NOT NULL CHECK (size_bytes > 0),
+    uploaded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE diagnoses (
-    id            uuid PRIMARY KEY,
-    photo_id      uuid NOT NULL REFERENCES photos (id),
-    plant_id      uuid REFERENCES plants (id),
-    disease_id    uuid REFERENCES diseases (id),
-    confidence    numeric(4, 3),
-    source        varchar(16) NOT NULL DEFAULT 'model',  -- model | human
-    model_version varchar(64),
-    created_at    timestamptz NOT NULL DEFAULT now()
+    id INTEGER PRIMARY KEY,
+    photo_id INTEGER NOT NULL REFERENCES photos(id),
+    plant_id INTEGER NOT NULL REFERENCES plants(id),
+    disease_id INTEGER REFERENCES diseases(id),
+    result TEXT NOT NULL,
+    model_version TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (id, plant_id)
 );
 
+-- Для профилактической обработки диагноз не требуется.
+-- Если он указан, культура должна совпасть с культурой диагноза.
 CREATE TABLE treatments (
-    id           uuid PRIMARY KEY,
-    diagnosis_id uuid NOT NULL REFERENCES diagnoses (id),
-    drug_id      uuid NOT NULL REFERENCES drugs (id),
-    dosage       varchar(80) NOT NULL,
-    frequency    varchar(80),
-    waiting_days int NOT NULL DEFAULT 0,
-    note         text,
-    created_at   timestamptz NOT NULL DEFAULT now()
+    id INTEGER PRIMARY KEY,
+    plant_id INTEGER NOT NULL REFERENCES plants(id),
+    diagnosis_id INTEGER,
+    drug_id INTEGER NOT NULL REFERENCES drugs(id),
+    dosage TEXT NOT NULL CHECK (length(trim(dosage)) > 0),
+    FOREIGN KEY (diagnosis_id, plant_id) REFERENCES diagnoses(id, plant_id)
 );
 
--- Журнал ухода: обработку проводят, и отменить её нельзя.
+-- Каждый факт применения получает собственную дату и заметку.
 CREATE TABLE journal_entries (
-    id           uuid PRIMARY KEY,
-    treatment_id uuid NOT NULL REFERENCES treatments (id),
-    applied_at   timestamptz NOT NULL DEFAULT now(),
-    note         text
+    id INTEGER PRIMARY KEY,
+    treatment_id INTEGER NOT NULL REFERENCES treatments(id),
+    applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    note TEXT
 );
 
--- Очередь диагностики: что с фото происходит прямо сейчас.
-CREATE TABLE diagnosis_jobs (
-    id          uuid PRIMARY KEY,
-    photo_id    uuid NOT NULL REFERENCES photos (id),
-    status      varchar(16) NOT NULL DEFAULT 'queued',  -- queued | running | done | failed
-    error       text,
-    created_at  timestamptz NOT NULL DEFAULT now(),
-    finished_at timestamptz
-);
-
--- Индексы под типовые выборки -------------------------------------------
-
-CREATE INDEX idx_diagnoses_photo ON diagnoses (photo_id);
-CREATE INDEX idx_diagnoses_created ON diagnoses (created_at DESC);
-CREATE INDEX idx_treatments_diagnosis ON treatments (diagnosis_id);
-CREATE INDEX idx_journal_entries_treatment ON journal_entries (treatment_id);
-CREATE INDEX idx_diagnosis_jobs_status ON diagnosis_jobs (status);
-
-COMMIT;
+CREATE INDEX idx_diagnoses_photo ON diagnoses(photo_id);
+CREATE INDEX idx_treatments_diagnosis ON treatments(diagnosis_id, plant_id);
+CREATE INDEX idx_journal_treatment ON journal_entries(treatment_id);

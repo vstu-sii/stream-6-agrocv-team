@@ -24,3 +24,10 @@ Thumbs.db
 
 # Local agents
 .opencode/
+/data/
+*.db
+*.db-*
+
+# Local lab3 runs, session tokens and isolated verification dependencies
+runs/
+.lab3-deps/
