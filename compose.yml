@@ -1,2 +1,4 @@
+name: agrocv-lab3
+
 include:
   - compose.dev.yml

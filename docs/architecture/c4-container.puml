@@ -1,18 +1,14 @@
 @startuml c4-container
 !include <C4/C4_Container>
-title AgroCV — целевые контейнеры (C4, уровень 2)
-
-Person(gardener, "Садовод", "Проверяет состояние растений и ведёт журнал")
-
+title AgroCV — режим mock (C4, уровень 2)
+Person(gardener, "Садовод", "Проверяет лист яблони")
 System_Boundary(agrocv, "AgroCV") {
-  Container(web, "Веб-приложение (web)", "TypeScript, React", "Показывает форму загрузки фото, результат анализа, справочник и журнал")
-  Container(api, "Серверное приложение (api)", "Python, FastAPI", "Проверяет запросы, выполняет локальную диагностику и ведёт журнал", $tags="repo")
-  ContainerDb(diagnostics_db, "Данные AgroCV", "SQLite", "Хранит метаданные фото, результаты диагностики, справочники и записи об обработках")
+ Container(web, "Веб-приложение (web)", "HTML, CSS, JavaScript, Nginx", "Показывает форму, ход диагностики, оценку и справочник")
+ Container(api, "API", "Python, FastAPI", "Ведёт сессии, выбирает итог. В mock имитирует ответы моделей", $tags="repo")
+ ContainerDb(diagnostics_db, "Данные AgroCV", "SQLite", "Файл в томе API. Итоги, метаданные, отзывы и справочник")
 }
-
-Rel(gardener, web, "Загружает фото и записывает обработки", "Браузер")
-Rel(web, api, "Передаёт фото и записи, получает результаты и данные справочника", "HTTPS, multipart/form-data, JSON")
-Rel(api, diagnostics_db, "Читает справочники, сохраняет результаты и обработки", "SQL, локальный файл")
-
+Rel(gardener,web,"Загружает фото и оценивает ответ","Браузер")
+Rel(web,api,"Передаёт снимок, получает статус и справочник","HTTP, JPEG/PNG, JSON")
+Rel(api,diagnostics_db,"Хранит результаты и читает справочник","SQL")
 SHOW_LEGEND()
 @enduml

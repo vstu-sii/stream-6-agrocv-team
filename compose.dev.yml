@@ -1,29 +1,27 @@
-# Стенд ЛР 2. Реальная SQLite, локальная заглушка модели.
-name: agrocv-lab2
+name: agrocv-lab3
 services:
   api:
     build: .
     environment:
-      APP_NAME: ${APP_NAME:-agrocv-api}
-      APP_STAGE: ${APP_STAGE:-dev}
+      INFERENCE_MODE: ${INFERENCE_MODE:-mock}
+      INFERENCE_URL: ${INFERENCE_URL:-http://host.docker.internal:8766}
+      INFERENCE_TOKEN: ${INFERENCE_TOKEN:-}
       DATABASE_PATH: /data/agrocv.db
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     volumes:
       - db-data:/data
-    # Проверка готовности /healthz наследуется из Dockerfile.
-
   web:
-    image: nginx:1.27-alpine
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
     ports:
       - "127.0.0.1:${WEB_PORT:-8090}:80"
-    volumes:
-      - ./frontend/prototype:/usr/share/nginx/html:ro
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/readyz"]
       interval: 5s
-      timeout: 3s
+      timeout: 4s
       retries: 5
-
 volumes:
   db-data:

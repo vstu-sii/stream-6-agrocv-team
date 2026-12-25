@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroCV · Проверка листа яблони</title>
+<link rel="stylesheet" href="style.css"><script defer src="main.js"></script>
+</head><body>
+<header><strong>AgroCV</strong><span id="mode">Подключение…</span></header>
+<main>
+<nav><a href="#photo">Диагностика</a><a href="#catalog">Справочник</a></nav>
+<section id="photo">
+<h1>Проверить лист яблони</h1>
+<p>Снимите один лист целиком при дневном свете. Проверьте резкость и убедитесь, что пятна хорошо видны.</p>
+<form id="upload">
+<label for="image">Фотография · JPEG или PNG до 10 МБ</label>
+<input id="image" type="file" accept="image/png,image/jpeg" required>
+<img hidden id="preview" alt="Выбранный лист">
+<small>Снимок удаляется после обработки. Итог и технические данные хранятся до 30 дней.</small>
+<button id="send" disabled>Начать проверку</button>
+</form>
+<p id="progress" role="status"></p>
+<article hidden id="result" aria-live="polite">
+<small id="kind"></small><h2 id="answer"></h2><p id="next"></p>
+<div id="feedback">Ответ понятен и полезен?
+<button data-vote="yes">Да</button><button data-vote="no">Нет</button></div>
+<p id="thanks"></p>
+<button id="again">Выбрать новое фото</button>
+</article>
+</section>
+<section hidden id="catalog">
+<h1>Справочник препаратов</h1>
+<p>Общие сведения. AgroCV не назначает лечение. Сверяйтесь с инструкцией производителя.</p>
+<label for="query">Название или действующее вещество</label>
+<input id="query" type="search" placeholder="Например, Раёк">
+<select id="category" aria-label="Категория"><option value="">Все категории</option><option>Фунгицид</option><option>Инсектицид</option></select>
+<div id="cards"></div>
+</section>
+</main></body></html>
