@@ -1,0 +1,45 @@
+name: Publish local delivery release
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify the exact images to publish
+        env:
+          AGROCV_RELEASE: ${{ github.sha }}
+        run: |
+          pip install -r requirements.txt
+          docker compose -f compose.dev.yml -f compose.staging.yml up -d --build --wait --wait-timeout 120
+          python scripts/smoke.py --url http://127.0.0.1:8190
+      - name: Push both revisions before moving the release pointer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          prefix="ghcr.io/${GITHUB_REPOSITORY,,}"
+          for service in web api; do
+            ref="$prefix-$service:$GITHUB_SHA"
+            docker tag "agrocv-$service:$GITHUB_SHA" "$ref"
+            docker push "$ref"
+          done
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          docker tag "$prefix-api:$GITHUB_SHA" "$prefix-api:main"
+          docker push "$prefix-api:main"
+      - if: always()
+        run: docker compose -f compose.dev.yml -f compose.staging.yml down

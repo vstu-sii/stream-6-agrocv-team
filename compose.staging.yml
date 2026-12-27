@@ -1,0 +1,20 @@
+name: agrocv-staging
+services:
+  api:
+    build:
+      labels:
+        org.opencontainers.image.revision: ${AGROCV_RELEASE:-local}
+    image: agrocv-api:${AGROCV_RELEASE:-local}
+    pull_policy: never
+    environment:
+      SESSION_COOKIE: agrocv_staging
+    ports: !override
+      - "127.0.0.1:${STAGING_API_PORT:-8100}:8000"
+  web:
+    build:
+      labels:
+        org.opencontainers.image.revision: ${AGROCV_RELEASE:-local}
+    image: agrocv-web:${AGROCV_RELEASE:-local}
+    pull_policy: never
+    ports: !override
+      - "127.0.0.1:${STAGING_WEB_PORT:-8190}:80"
