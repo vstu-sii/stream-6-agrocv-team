@@ -1,0 +1,20 @@
+{
+  "mode": "mock",
+  "images": {
+    "staging": {
+      "api": "sha256:48100dbce8af85b619911a1f43b078f49bc1c72bb3b162fd62e1e8ccf11065e6",
+      "web": "sha256:29d123989798180c91b900831ac9706f6c0764527f8912734b0ce896db7bf669"
+    },
+    "prod": {
+      "api": "sha256:48100dbce8af85b619911a1f43b078f49bc1c72bb3b162fd62e1e8ccf11065e6",
+      "web": "sha256:29d123989798180c91b900831ac9706f6c0764527f8912734b0ce896db7bf669"
+    }
+  },
+  "isolated": true,
+  "diagnoses": {
+    "staging": "d7ae56c1-0601-4387-a305-498405dac1a3",
+    "prod": "37cadcb8-a612-4186-9e2b-d5db48ba8307"
+  },
+  "rollback_exit": 42,
+  "after_rollback": "5921be78-ace8-4f7e-8763-063a810092ea"
+}

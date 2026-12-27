@@ -44,6 +44,14 @@ def main():
         else:
             assert row["mode"] == "qwen3-vl-4b-nf4", row
         client.post(url + "/feedback", json={"helpful": True}).raise_for_status()
+        assert "AgroCV" in client.get("/ops/").raise_for_status().text
+        ops = client.get("/v1/ops").raise_for_status().json()
+        trace = next(row for row in ops["traces"] if row["id"] == uid)
+        assert trace["state"] == row["source"] and trace["spans"]
+        if args.host_photo and (
+            row["source"] != "crop" or sum(bool(s["usage"]) for s in trace["spans"]) != 2
+        ):
+            raise RuntimeError(f"Incomplete host control run: {uid}, {trace['alerts']}")
         print(uid)
 
 

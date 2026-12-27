@@ -42,4 +42,8 @@ class AiIntegration(unittest.IsolatedAsyncioTestCase):
                 patch("host.pipeline.call", return_value=0),
                 patch.dict("os.environ", QWEN_PYTHON="python"),
             ):
-                self.assertEqual(predict(root, manifest, root / "original", uid), "apple_scab")
+                counts = {}
+                self.assertEqual(
+                    predict(root, manifest, root / "original", uid, counts), "apple_scab"
+                )
+                self.assertEqual(counts, dict(input_tokens=20, visual_tokens=8, output_tokens=10))

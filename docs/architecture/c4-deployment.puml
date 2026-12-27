@@ -1,0 +1,48 @@
+@startuml agrocv-deployment
+!include <C4/C4_Deployment>
+title AgroCV — локальное развёртывание ЛР 4
+Deployment_Node(cloud, "GitHub", "Облачная инфраструктура") {
+  Container(ci, "GitHub Actions", "CI", "Проверка и публикация после push в main")
+  Container(registry, "GHCR", "OCI", "web и api с тегом SHA, указатель api:main")
+}
+Deployment_Node(pc, "Компьютер оператора", "Windows") {
+  Container(agent, "Агент обновления", "Python", "Опрос каждые 5 минут")
+  Deployment_Node(desktop, "Docker Desktop", "Linux") {
+    Deployment_Node(dev, "dev", "Compose") {
+      Container(web0, "web · 8090", "Nginx", "Интерфейс и /ops/")
+      Container(api0, "api · 8000", "FastAPI", "Сессии и диагностика")
+      ContainerDb(db0, "db-data", "SQLite", "Том dev")
+    }
+    Deployment_Node(staging, "staging", "Compose") {
+      Container(web1, "web · 8190", "Nginx", "Интерфейс и /ops/")
+      Container(api1, "api · 8100", "FastAPI", "Сессии и диагностика")
+      ContainerDb(db1, "db-data", "SQLite", "Том staging")
+    }
+    Deployment_Node(prod, "prod", "Compose") {
+      Container(web2, "web · 8290", "Nginx", "Интерфейс и /ops/")
+      Container(api2, "api · 8200", "FastAPI", "Сессии и диагностика")
+      ContainerDb(db2, "db-data", "SQLite", "Том prod")
+    }
+  }
+  Container(bridge, "Мост host", "Python", "Одна диагностика одновременно")
+  Container(qwen, "Qwen", "Conda", "Исходное фото и фрагмент")
+  Deployment_Node(wsl, "WSL", "Linux") {
+    Container(sam, "SAM3", "venv", "Выделение листа")
+  }
+}
+Rel(ci, registry, "Публикует образы", "HTTPS")
+Rel(agent, registry, "Получает релиз", "HTTPS")
+Rel(agent, staging, "1. Обновляет и проверяет", "Compose")
+Rel(agent, prod, "2. Обновляет или откатывает", "Compose")
+Rel(web0, api0, "Запросы", "HTTP")
+Rel(api0, db0, "Читает и записывает", "SQL")
+Rel(api0, bridge, "Только host", "HTTP 8766")
+Rel(web1, api1, "Запросы", "HTTP")
+Rel(api1, db1, "Читает и записывает", "SQL")
+Rel(api1, bridge, "Только host", "HTTP 8766")
+Rel(web2, api2, "Запросы", "HTTP")
+Rel(api2, db2, "Читает и записывает", "SQL")
+Rel(api2, bridge, "Только host", "HTTP 8766")
+Rel(bridge, qwen, "Запускает до двух раз", "Python")
+Rel(bridge, sam, "Между вызовами Qwen", "wsl.exe")
+@enduml
