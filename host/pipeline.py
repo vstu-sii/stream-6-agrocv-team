@@ -34,7 +34,7 @@ def call(root, args, timeout):
             raise
 
 
-def predict(root, manifest, directory, uid):
+def predict(root, manifest, directory, uid, counts=None):
     result = call(
         root,
         [
@@ -68,6 +68,9 @@ def predict(root, manifest, directory, uid):
         )
     }
     log.info("diagnosis=%s stage=%s trace=%s", uid, directory.name, json.dumps(safe))
+    for key in ("input_tokens", "output_tokens", "visual_tokens"):
+        if counts is not None and row.get(key) is not None:
+            counts[key] = row[key]
     return row["prediction"]
 
 
@@ -111,7 +114,10 @@ def pipeline(root, workspace, data, uid):
             encoding="utf-8",
         )
         yield {"stage": "original"}
-        first = predict(root, manifest, folder / "original", uid)
+        counts = {}
+        first = predict(root, manifest, folder / "original", uid, counts)
+        if counts:
+            yield {"usage": counts}
         yield {"stage": "segmentation"}
         second = None
         failed_stage = None
@@ -121,7 +127,10 @@ def pipeline(root, workspace, data, uid):
             if crop:
                 stage = "crop"
                 yield {"stage": stage}
-                second = predict(root, crop, folder / "crop", uid)
+                counts = {}
+                second = predict(root, crop, folder / "crop", uid, counts)
+                if counts:
+                    yield {"usage": counts}
         except Exception as exc:
             log.warning("diagnosis=%s stage=%s failed (%s)", uid, stage, type(exc).__name__)
             failed_stage = stage

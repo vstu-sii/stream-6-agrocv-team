@@ -2,6 +2,7 @@ from pydantic import BaseModel, StrictBool
 
 
 class Feedback(BaseModel):
+    model_config = {"extra": "forbid"}
     helpful: StrictBool
 
 
