@@ -6,8 +6,8 @@ import os
 import httpx
 
 from . import config
+from .guards import STAGES, InvalidEvent, Stream
 
-STAGES = ("original", "segmentation", "crop")
 SCENARIOS = {
     "success": ("apple_rust", "apple_scab"),
     "no_leaf": ("apple_scab", None),
@@ -29,7 +29,7 @@ def client():
     )
 
 
-async def run(data, uid, scenario, progress):
+async def run(data, uid, scenario, progress, trace=None):
     if config.MODE == "mock":
         first, second = SCENARIOS[scenario]
         for stage in STAGES[: 2 if second is None else 3]:
@@ -42,14 +42,23 @@ async def run(data, uid, scenario, progress):
         return first, second
     async with client() as http, http.stream("POST", "/run/" + uid, content=data) as reply:
         reply.raise_for_status()
+        stream = Stream()
         async for line in reply.aiter_lines():
+            if len(line) > 2048:
+                raise InvalidEvent
             event = json.loads(line)
-            if event.get("stage") in STAGES:
+            result = stream.accept(event)
+            if result:
+                if trace and (
+                    "original" not in stream.counts
+                    or (result[1] is not None and "crop" not in stream.counts)
+                ):
+                    trace.alert("USAGE_MISSING")
+                return result
+            if "stage" in event:
                 progress(event["stage"])
-            elif "first" in event:
-                if event.get("failed_stage"):
-                    return event["first"], None, event["failed_stage"]
-                return event["first"], event["second"]
+            elif trace:
+                trace.tokens(event["usage"])
     raise RuntimeError("host incomplete")
 
 

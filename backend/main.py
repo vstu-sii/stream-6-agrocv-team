@@ -13,7 +13,10 @@ from PIL import Image
 
 from . import config, inference
 from .database import connect, initialize, purge
+from .guards import InvalidEvent
+from .limits import BudgetExceeded
 from .models import LABELS, WARNINGS, Feedback, decide
+from .observability import Trace, history, snapshot
 
 LIMIT = 10 * 1024**2
 tasks = set()
@@ -33,6 +36,7 @@ async def cleanup():
 
 @asynccontextmanager
 async def lifespan(app):
+    history.clear()
     initialize(config.DATABASE_PATH)
     with store() as db:
         db.execute("""UPDATE sessions SET expires=unixepoch()+300 WHERE token IN
@@ -51,6 +55,12 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan)
+
+
+@app.get("/v1/ops")
+async def operations(response: Response):
+    response.headers["Cache-Control"] = "no-store"
+    return {"mode": config.MODE, **snapshot()}
 
 
 @app.get("/")
@@ -90,7 +100,7 @@ def active(db, token):
 
 
 def session(db, request):
-    token = key(request.cookies.get("agrocv", ""))
+    token = key(request.cookies.get(config.COOKIE, ""))
     if not active(db, token):
         raise HTTPException(401, "SESSION_EXPIRED")
     return token
@@ -99,11 +109,11 @@ def session(db, request):
 @app.post("/v1/session")
 def start(request: Request, response: Response):
     with store() as db:
-        if not active(db, key(request.cookies.get("agrocv", ""))):
+        if not active(db, key(request.cookies.get(config.COOKIE, ""))):
             raw = secrets.token_urlsafe(32)
             db.execute("INSERT INTO sessions VALUES(?,unixepoch()+300)", (key(raw),))
             response.set_cookie(
-                "agrocv",
+                config.COOKIE,
                 raw,
                 httponly=True,
                 samesite="strict",
@@ -137,20 +147,27 @@ async def photo(request):
 
 async def process(uid, token, data, scenario):
     start_time = time.monotonic()
+    trace = Trace(uid, config.MODE)
     value = source = error = None
 
     def progress(stage):
+        trace.stage(stage)
         stages[uid] = stage
         logging.getLogger("uvicorn.error").info("diagnosis=%s stage=%s", uid, stage)
 
     try:
         async with asyncio.timeout(1100):
-            value, source = decide(*await inference.run(data, uid, scenario, progress))
+            value, source = decide(*await inference.run(data, uid, scenario, progress, trace))
     except (Exception, asyncio.CancelledError) as exc:
         error = "INFERENCE_FAILED"
+        if isinstance(exc, BudgetExceeded):
+            trace.alert("TOKEN_LIMIT")
+        elif isinstance(exc, InvalidEvent):
+            trace.alert("HOST_CONTRACT")
         logging.warning("diagnosis=%s failed at %s (%s)", uid, stages.get(uid), type(exc).__name__)
     finally:
         ms = int(1000 * (time.monotonic() - start_time))
+        trace.finish(ms, source, error)
         with store() as db:
             db.execute(
                 """UPDATE diagnoses SET state=?,result=?,source=?,error=?,duration_ms=?,

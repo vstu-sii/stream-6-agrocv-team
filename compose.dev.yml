@@ -1,6 +1,11 @@
 name: agrocv-lab3
 services:
   api:
+    logging: &bounded
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     build: .
     environment:
       INFERENCE_MODE: ${INFERENCE_MODE:-mock}
@@ -12,6 +17,7 @@ services:
     volumes:
       - db-data:/data
   web:
+    logging: *bounded
     build: ./frontend
     depends_on:
       api:

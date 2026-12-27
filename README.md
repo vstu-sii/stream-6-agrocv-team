@@ -27,6 +27,10 @@ AgroCV не назначает лечение.
 
 Публичное развёртывание прототипа ЛР 3 пока не выполнено.
 
+Для ЛР 4 предусмотрены [локальная доставка релизов из main](docs/environments.md)
+и [мониторинг диагностик](monitoring/README.md). Dev, staging и prod
+по умолчанию используют mock и поддерживают общий мост host.
+
 ## Структура репозитория
 
 ```text
@@ -214,7 +218,7 @@ python -m uvicorn backend.main:app --reload --port 8000
 ## CI/CD
 
 [GitHub Actions](.github/workflows/ci.yml) запускает проверки при открытии
-и обновлении PR в `main`, а также при пушах в `main` и ветки `lab2-*` и `lab3-*`.
+и обновлении PR в `main`, а также при пушах в `main`, `lab3-*` и `lab4-delivery-infrastructure`.
 Бейдж в начале страницы показывает состояние `main`.
 
 | Проверка | Что выполняется |
@@ -225,6 +229,7 @@ python -m uvicorn backend.main:app --reload --port 8000
 | Format | Проверка форматирования Python-кода |
 | Architecture | Проверка диаграммы C4 Container с помощью AACT |
 | Build | Сборка образов, запуск Compose, диагностика и проверка SQLite после перезапуска |
+| Staging parity and isolation | [Сверка образов и проверка изоляции staging и prod](docs/environments.md) в режиме mock |
 
 [Проверки качества](.github/workflows/evals.yml) выполняются отдельным процессом.
 

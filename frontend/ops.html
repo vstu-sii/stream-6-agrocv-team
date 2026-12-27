@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroCV · Мониторинг</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 5%;max-width:1180px;background:#f4f6f1;color:#193d34;font:16px/1.5 system-ui}
+header,#metrics{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header{justify-content:space-between}
+article,section{background:white;border:1px solid #d5e0d9;border-radius:12px;padding:18px}
+article{flex:1;min-width:135px}strong{display:block;font-size:26px}section{margin:20px 0}
+h1,h2{margin:0 0 12px;letter-spacing:-.03em}h2{font-size:20px}
+small,p{color:#45685b}select{max-width:100%;font-size:15px;padding:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+i{display:block;background:#24816a;height:9px;border-radius:4px}#alerts,.bad{color:#a53613}
+</style>
+<header><h1>AgroCV · Мониторинг</h1><span id="status">Подключение…</span></header>
+<p>Последние 100 диагностик с запуска API. Время этапов включает ожидание ответа.</p>
+<div id="metrics"></div>
+<section><h2>Оповещения</h2><pre id="alerts"></pre></section>
+<section><h2>Трасса диагностики</h2><select aria-label="Диагностика" id="choice"></select><div id="trace"></div></section>
+<section><h2>Журнал событий</h2><pre id="events"></pre></section>
+<script>
+const el = id => document.getElementById(id);
+let rows = [];
+function draw(){
+ const row=rows.find(r=>r.id===el('choice').value) || rows[0];
+ const trace=el('trace');
+ trace.replaceChildren();
+ if(!row){trace.textContent='Диагностик пока нет';return}
+ const total=Math.max(1,row.ms || 0,...row.spans.map(s=>s.offset+(s.ms||0)));
+ for(const s of row.spans){
+   const line=document.createElement('p'),bar=document.createElement('i');
+   line.textContent=s.name+' · '+(s.ms===null?'выполняется':s.ms+' мс');
+   if(s.usage) line.textContent+=' · вход '+s.usage.input_tokens+' (изображение '+s.usage.visual_tokens+') · выход '+s.usage.output_tokens;
+   bar.style.marginLeft=100*s.offset/total+'%';
+   bar.style.width=100*(s.ms||0)/total+'%';
+   trace.append(line,bar);
+ }
+}
+el('choice').onchange=draw;
+async function refresh(){
+ try{
+  const res=await fetch('/v1/ops',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+  if(!res.ok)throw Error();
+  const data=await res.json();
+  rows=data.traces;
+  el('status').className='';
+  el('status').textContent=data.mode+' · обновлено '+new Date().toLocaleTimeString();
+  el('metrics').replaceChildren();
+  for(const [name,value] of [['Диагностик',data.total],['Ошибок',data.errors],['p95, мс',data.p95_ms],['Токенов',data.tokens],['Вызовов с замером',data.measured_calls],['Оповещений',data.alerts]]){
+   const card=document.createElement('article'),number=document.createElement('strong');
+   number.textContent=value??'—';card.append(name,number);el('metrics').append(card);
+  }
+  const choice=el('choice'),selected=choice.value;
+  const ids=rows.map(r=>r.id).join();
+  if(choice.dataset.ids!==ids){
+   choice.replaceChildren(new Option('Последняя диагностика',''),...rows.map(r=>new Option(r.id,r.id)));
+   choice.dataset.ids=ids;
+   choice.value=rows.some(r=>r.id===selected)?selected:'';
+  }
+  el('alerts').textContent=rows.filter(r=>r.alerts.length).map(r=>r.at+'  '+r.id+'  '+r.alerts.join(', ')).join('\n')||'Нет предупреждений';
+  el('events').textContent=rows.map(r=>r.at+'  '+r.id+'  '+r.spans.map(s=>s.name).join(' → ')+'  '+r.state+'  '+(r.ms??'…')+' мс').join('\n')||'Нет событий';
+  draw();
+ }catch{el('status').className='bad';el('status').textContent='Нет связи с API. Данные могут устареть'}
+ setTimeout(refresh,5000);
+}
+refresh();
+</script>
+</html>

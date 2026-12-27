@@ -40,3 +40,4 @@ runs/
 .cache/
 .tmp/
 .venv-ai/
+/AgroCV-Lab4-*.zip
