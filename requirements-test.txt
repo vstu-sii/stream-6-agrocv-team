@@ -1,0 +1,4 @@
+# CPU AI contract tests only. Install in a separate environment.
+-r ml/requirements.txt
+PyYAML==6.0.3
+jsonschema==4.26.0

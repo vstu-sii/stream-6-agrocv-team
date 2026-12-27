@@ -1,7 +1,12 @@
 **
 !Dockerfile
 !requirements.txt
-!app/
-!app/*.py
+!backend/
+!backend/**/*.py
+!backend/*.py
 !database/
 !database/*.sql
+!migrations/
+!migrations/*.sql
+!scripts/
+!scripts/check_storage.py
